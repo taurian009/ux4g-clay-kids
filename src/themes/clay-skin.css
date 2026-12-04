@@ -1,0 +1,48 @@
+/* UX4G Clay skin: gives stock UX4G components the plasticine finish when <html data-theme="clay">.
+   Optional. theme-clay.css alone already recolours, re-fonts and re-rounds everything.
+   This file is unlayered on purpose so it wins over UX4G's cascade layers without !important.
+   It only touches look (shadow, texture, border weight), never layout or behaviour. */
+[data-theme="clay"] body { background-color: var(--ux4g-color-neutral-50); color: var(--ux4g-color-neutral-900); }
+
+[data-theme="clay"] :is(.ux4g-btn, .ux4g-btn-primary, .ux4g-btn-danger, .ux4g-btn-tonal-primary, .ux4g-btn-outline-primary, .ux4g-btn-outline-neutral, .ux4g-btn-outline-danger) {
+  border-width: 3px; font-weight: 600; min-height: 48px;
+  background-image: var(--clay-grain); background-blend-mode: multiply;
+  box-shadow: var(--clay-sheen), var(--clay-lift-sm);
+}
+[data-theme="clay"] :is(.ux4g-btn-primary, .ux4g-btn-danger) { border-color: color-mix(in srgb, currentColor 0%, var(--ux4g-color-primary-800)); }
+[data-theme="clay"] .ux4g-btn-danger { border-color: var(--ux4g-color-red-800); }
+[data-theme="clay"] :is(.ux4g-btn-outline-primary, .ux4g-btn-outline-neutral, .ux4g-btn-outline-danger) { background-image: none; box-shadow: var(--clay-lift-sm); }
+[data-theme="clay"] :is(.ux4g-btn, .ux4g-btn-primary, .ux4g-btn-danger, .ux4g-btn-tonal-primary, .ux4g-btn-outline-primary):active { transform: translate(2px, 3px); box-shadow: var(--clay-dent); }
+
+[data-theme="clay"] :is(.ux4g-card, .ux4g-modal-box) {
+  border: 3px solid var(--ux4g-color-neutral-300); border-radius: var(--clay-radius-lump);
+  background-image: var(--clay-grain); background-blend-mode: soft-light;
+  box-shadow: var(--clay-sheen), var(--clay-lift);
+}
+[data-theme="clay"] :is(.ux4g-input, .ux4g-textarea) {
+  border: 3px solid var(--ux4g-color-neutral-400); border-radius: 16px 18px 16px 19px / 18px 16px 19px 16px;
+  box-shadow: var(--clay-dent); background-color: var(--ux4g-color-neutral-0); min-height: 52px;
+}
+[data-theme="clay"] :is(.ux4g-input, .ux4g-textarea):focus-within { border-color: var(--ux4g-color-primary-700); }
+[data-theme="clay"] .ux4g-input-error :is(.ux4g-input, .ux4g-textarea) { border-color: var(--ux4g-color-red-600); }
+[data-theme="clay"] .ux4g-input-input { font-size: 1rem; }
+[data-theme="clay"] .ux4g-input-container > label { font-weight: 600; }
+[data-theme="clay"] :is(.ux4g-alert, .ux4g-context-alert) { border-width: 3px; border-radius: var(--clay-radius-small); box-shadow: var(--clay-lift-sm); }
+[data-theme="clay"] .ux4g-switch-track { box-shadow: var(--clay-dent); }
+[data-theme="clay"] .ux4g-switch-thumb { box-shadow: var(--clay-lift-sm); }
+[data-theme="clay"] :is(.ux4g-progress-bar-track) { box-shadow: var(--clay-dent); }
+[data-theme="clay"] :is(.ux4g-progress-bar-fill) { background-image: var(--clay-grain); background-blend-mode: multiply; box-shadow: var(--clay-sheen); }
+[data-theme="clay"] :focus-visible { outline: 3px solid var(--ux4g-color-primary-800); outline-offset: 3px; box-shadow: 0 0 0 6px var(--ux4g-color-tertiary-300); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="clay"] * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* Contrast fixes for stock UX4G 3.4.0 (see docs/UPSTREAM-FINDINGS.md).
+   Alert text uses the status -800 text tokens that UX4G already ships, instead of the -600 shades. */
+[data-theme="clay"] .ux4g-alert-info    { --ux4g-alert-text: var(--ux4g-text-status-info); }
+[data-theme="clay"] .ux4g-alert-success { --ux4g-alert-text: var(--ux4g-text-status-success); }
+[data-theme="clay"] .ux4g-alert-warning { --ux4g-alert-text: var(--ux4g-text-status-warning); }
+[data-theme="clay"] .ux4g-alert-error   { --ux4g-alert-text: var(--ux4g-text-status-error); }
+[data-theme="clay"] .ux4g-btn-danger { background-color: var(--ux4g-color-red-700); }
+[data-theme="clay"] .ux4g-btn-danger:hover { background-color: var(--ux4g-color-red-800); }
