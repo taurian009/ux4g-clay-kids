@@ -1,0 +1,13 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/build.mjs
+      - run: git diff --exit-code dist   # dist must be rebuilt and committed
+      - run: python3 scripts/check-contrast.py
+      - run: pip install websocket-client && python3 test/e2e.py
