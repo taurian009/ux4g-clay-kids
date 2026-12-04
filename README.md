@@ -1,17 +1,17 @@
 # UX4G Clay Kids
 
-A **UX4G theme** and a **child-safe component pack**, built on [UX4G Design System 3.x](https://github.com/ux4g-negd/web_design_system) (the Government of India design system).
+A clay theme and a set of components for children's services, for [UX4G Design System 3.x](https://github.com/ux4g-negd/web_design_system), the Government of India design system.
 
-- `data-theme="clay"`: a hand-sculpted plasticine look for every stock UX4G component: solid modelling-clay colour, thumbprint grain, rolled-rope edges, squashy shapes, chunky Fredoka type. It matches [clay-design-system](https://github.com/taurian009/clay-design-system). Same shape as the official `neel`, `gul` and `rekh` themes, so it drops in the same way.
-- `ux4g-kids-*`: 20+ components for services that children use or that are made for parents of young children: parent gate, DPDP-style consent, hold-to-confirm, bottom nav, toasts, rewards, screen-time controls, 56px touch targets.
+- `data-theme="clay"`: a modelling-clay look for every stock UX4G component: solid colour, thumbprint grain, rope edges, rounded shapes, Fredoka type. It matches [clay-design-system](https://github.com/taurian009/clay-design-system). It is set up like the official `neel`, `gul` and `rekh` themes, so you apply it the same way.
+- `ux4g-kids-*`: 20+ components for services used by children, or by parents of young children: parent gate, DPDP-style consent, hold-to-confirm, bottom nav, toasts, rewards, screen-time controls, 56px touch targets.
 
-> Independent community contribution. Not affiliated with or endorsed by MeitY, NeGD or the UX4G team. Built to be proposed upstream (see [docs/PROPOSAL.md](docs/PROPOSAL.md)).
+> Independent community contribution. Not affiliated with or endorsed by MeitY, NeGD or the UX4G team. Written so it can be proposed upstream (see [docs/PROPOSAL.md](docs/PROPOSAL.md)).
 
 ![Kids screens](docs/screens-mobile.png)
 
 ![Stock UX4G on the left, the same markup with data-theme="clay" on the right](docs/compare.png)
 
-## Try it in 30 seconds (no build, no npm)
+## Run the demo (no build, no npm)
 
 ```bash
 git clone https://github.com/taurian009/ux4g-clay-kids.git
@@ -31,7 +31,7 @@ Or open `examples/index.html` straight from disk. The examples load UX4G 3.4.0 f
   <link rel="stylesheet" href="dist/ux4g-clay-kids.css">   <!-- theme + skin + kids pack, 41 KB -->
 </head>
 <body>
-  <button class="ux4g-btn-primary ux4g-btn-m">Stock UX4G button, now clay</button>
+  <button class="ux4g-btn-primary ux4g-btn-m">Stock UX4G button with the clay theme</button>
   <button class="ux4g-kids-btn ux4g-kids-btn--lg">Big kids button</button>
   <script src="dist/ux4g-kids.js"></script>                  <!-- optional: gate, toast, hold, stars -->
 </body>
@@ -41,7 +41,7 @@ With npm, React or Angular: `npm install ux4g-web-components`, then import `dist
 
 Want only the colours and font? Load `src/themes/theme-clay.css` alone. Want only the kids pack? Load `src/components/kids/*.css`; it falls back to neutral values in any other UX4G theme.
 
-## What is in the box
+## Files
 
 | Path | What |
 |---|---|
@@ -61,7 +61,7 @@ Kids pack: button (hold to confirm), card, story tile, sticker, chip, avatar wit
 
 Full usage and markup for each: [docs/COMPONENTS.md](docs/COMPONENTS.md).
 
-## Design rules baked in
+## Design rules
 
 1. Touch targets 56px, never below 48px (tested).
 2. 18px body text, 1.5 line height. Fredoka for Latin, UX4G's bundled Noto Sans for Indian scripts (Devanagari, Kannada, Tamil, Telugu and more).
@@ -86,7 +86,7 @@ MIT for the code (same as UX4G web). Fredoka is SIL Open Font License 1.1 (`src/
 
 ## CI
 
-`docs/ci.yml.example` is a ready GitHub Actions workflow. Copy it to `.github/workflows/ci.yml` (the token used to publish this repo had no `workflow` scope, so it is not installed).
+`docs/ci.yml.example` is an example GitHub Actions workflow. Copy it to `.github/workflows/ci.yml` (the token used to publish this repo had no `workflow` scope, so it is not installed).
 
 ## Pitch material
 
