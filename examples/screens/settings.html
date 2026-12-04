@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="clay">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · UX4G Clay Kids</title>
+<!-- 1. Stock UX4G 3.4.0 from the official CDN, pinned with its published SRI hash -->
+<link rel="stylesheet" href="https://cdn.ux4g.gov.in/UX4G@3.4.0/index.css" integrity="sha384-hn/iFlVdVAhK0ZgEJL7exzmNxZnnTnPsPxMAel2FfVz9jAHthyCPe8cEdCYa2cIx" crossorigin="anonymous">
+<!-- 2. Clay theme + skin + kids pack (one file) -->
+<link rel="stylesheet" href="../../dist/ux4g-clay-kids.css">
+</head>
+<body class="ux4g-kids-screen ux4g-kids-stack" style="gap:16px">
+<header class="ux4g-kids-header"><a class="ux4g-kids-btn ux4g-kids-btn--icon ux4g-kids-btn--ghost" href="home.html" aria-label="Back to home"><span class="ux4g-icon-outlined" aria-hidden="true">arrow_back</span></a><h1>Settings</h1><span style="width:56px"></span></header>
+<section class="ux4g-kids-card ux4g-kids-stack" aria-labelledby="st"><h2 id="st">Screen time</h2>
+  <div class="ux4g-kids-timebox"><button class="ux4g-kids-btn ux4g-kids-btn--icon" aria-label="Less time"><span class="ux4g-icon-outlined" aria-hidden="true">remove</span></button><div><output>30</output><small>minutes a day</small></div><button class="ux4g-kids-btn ux4g-kids-btn--icon" aria-label="More time"><span class="ux4g-icon-outlined" aria-hidden="true">add</span></button></div>
+  <label class="ux4g-kids-toggle"><span><strong>Bedtime mode</strong><br><span class="ux4g-kids-field__hint">Stories stop at 8:30 pm</span></span><input type="checkbox" role="switch" checked><span class="ux4g-kids-toggle__track"><span class="ux4g-kids-toggle__thumb"></span></span></label>
+  <label class="ux4g-kids-toggle"><span><strong>Read aloud</strong><br><span class="ux4g-kids-field__hint">Uses this phone's voice</span></span><input type="checkbox" role="switch"><span class="ux4g-kids-toggle__track"><span class="ux4g-kids-toggle__thumb"></span></span></label>
+</section>
+<section class="ux4g-kids-card ux4g-kids-stack"><h2>Language</h2>
+  <div class="ux4g-kids-field"><label for="lang">Story language</label><select id="lang"><option>English</option><option>हिन्दी</option><option>ಕನ್ನಡ</option><option>தமிழ்</option><option>తెలుగు</option></select></div>
+  <p lang="kn" style="font-size:1.25rem">ಒಂದು ಕಥೆ ಹೇಳುತ್ತೇನೆ, ಕೇಳು!</p>
+</section>
+<section class="ux4g-kids-card ux4g-kids-stack"><h2>Privacy</h2>
+  <p>Consent given on 5 Dec 2026 for: name, story progress.</p>
+  <a class="ux4g-kids-btn ux4g-kids-btn--ghost ux4g-kids-btn--block" href="consent.html">Review or withdraw consent</a>
+  <button class="ux4g-kids-btn ux4g-kids-btn--secondary ux4g-kids-btn--block" data-kids-hold="1500"><span class="ux4g-icon-outlined" aria-hidden="true">delete</span>Hold to delete all data</button>
+</section>
+<script src="../../dist/ux4g-kids.js"></script>
+</body></html>

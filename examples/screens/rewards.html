@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="clay">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rewards · UX4G Clay Kids</title>
+<!-- 1. Stock UX4G 3.4.0 from the official CDN, pinned with its published SRI hash -->
+<link rel="stylesheet" href="https://cdn.ux4g.gov.in/UX4G@3.4.0/index.css" integrity="sha384-hn/iFlVdVAhK0ZgEJL7exzmNxZnnTnPsPxMAel2FfVz9jAHthyCPe8cEdCYa2cIx" crossorigin="anonymous">
+<!-- 2. Clay theme + skin + kids pack (one file) -->
+<link rel="stylesheet" href="../../dist/ux4g-clay-kids.css">
+</head>
+<body class="ux4g-kids-screen ux4g-kids-stack" style="gap:18px">
+<header class="ux4g-kids-header"><a class="ux4g-kids-btn ux4g-kids-btn--icon ux4g-kids-btn--ghost" href="home.html" aria-label="Back to home"><span class="ux4g-icon-outlined" aria-hidden="true">arrow_back</span></a><h1>My stars</h1><span style="width:56px"></span></header>
+<section class="ux4g-kids-card ux4g-kids-card--sun ux4g-kids-stack" style="align-items:center;text-align:center">
+  <div class="ux4g-kids-stars ux4g-kids-stars--lg" id="big" role="img" aria-label="3 of 5 stars"><span class="ux4g-kids-star" data-on></span><span class="ux4g-kids-star" data-on></span><span class="ux4g-kids-star" data-on></span><span class="ux4g-kids-star"></span><span class="ux4g-kids-star"></span></div>
+  <h2>Wow, 3 stars today!</h2><p>Read 2 more stories to get the Moon Reader sticker.</p>
+  <button class="ux4g-kids-btn ux4g-kids-btn--secondary" id="earn"><span class="ux4g-icon-outlined" aria-hidden="true">star</span>I finished a story</button>
+</section>
+<section class="ux4g-kids-grid-2">
+  <div class="ux4g-kids-card ux4g-kids-stack" style="align-items:center;text-align:center"><div class="ux4g-kids-ring" style="--value:60" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Week goal"><span>3<small style="display:block;font-size:.875rem">of 5</small></span></div><p>This week</p></div>
+  <div class="ux4g-kids-card ux4g-kids-stack" style="align-items:center;text-align:center"><div class="ux4g-kids-ring ux4g-kids-ring--orange" style="--value:80" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Reading streak"><span>4<small style="display:block;font-size:.875rem">days</small></span></div><p>Reading streak</p></div>
+</section>
+<section class="ux4g-kids-card ux4g-kids-stack" aria-labelledby="stk"><h2 id="stk">My stickers</h2>
+  <div class="ux4g-kids-row" style="justify-content:space-around"><span class="ux4g-kids-sticker" role="img" aria-label="Early Bird sticker"><span class="ux4g-icon-outlined" style="font-size:inherit;width:auto;height:auto">flutter_dash</span></span><span class="ux4g-kids-sticker" role="img" aria-label="Kite Flyer sticker" style="transform:rotate(4deg)"><span class="ux4g-icon-outlined" style="font-size:inherit;width:auto;height:auto">air</span></span><span class="ux4g-kids-sticker" data-locked role="img" aria-label="Moon Reader sticker, locked"><span class="ux4g-icon-outlined" style="font-size:inherit;width:auto;height:auto">bedtime</span></span></div>
+  <div><div class="ux4g-kids-row" style="justify-content:space-between"><strong>Next sticker</strong><span>2 more stories</span></div><div class="ux4g-kids-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Progress to Moon Reader" style="--value:60;margin-top:6px"><span></span></div></div>
+</section>
+<nav class="ux4g-kids-nav" aria-label="Main">
+  <a class="ux4g-kids-nav__item" href="home.html"><span class="ux4g-icon-outlined" aria-hidden="true">home</span>Home</a>
+  <a class="ux4g-kids-nav__item" href="story.html"><span class="ux4g-icon-outlined" aria-hidden="true">auto_stories</span>Stories</a>
+  <a class="ux4g-kids-nav__item" href="rewards.html" aria-current="page"><span class="ux4g-icon-outlined" aria-hidden="true">star</span>Stars</a>
+  <button class="ux4g-kids-nav__item ux4g-kids-nav__item--grownup" data-kids-gate="settings.html"><span class="ux4g-icon-outlined" aria-hidden="true">lock</span>Parents</button>
+</nav>
+<script src="../../dist/ux4g-kids.js"></script>
+<script src="rewards.js"></script>
+</body></html>

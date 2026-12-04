@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="clay">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parental consent · UX4G Clay Kids</title>
+<!-- 1. Stock UX4G 3.4.0 from the official CDN, pinned with its published SRI hash -->
+<link rel="stylesheet" href="https://cdn.ux4g.gov.in/UX4G@3.4.0/index.css" integrity="sha384-hn/iFlVdVAhK0ZgEJL7exzmNxZnnTnPsPxMAel2FfVz9jAHthyCPe8cEdCYa2cIx" crossorigin="anonymous">
+<!-- 2. Clay theme + skin + kids pack (one file) -->
+<link rel="stylesheet" href="../../dist/ux4g-clay-kids.css">
+</head>
+<body class="ux4g-kids-screen ux4g-kids-stack" style="gap:16px">
+<header class="ux4g-kids-header"><a class="ux4g-kids-btn ux4g-kids-btn--icon ux4g-kids-btn--ghost" href="settings.html" aria-label="Back"><span class="ux4g-icon-outlined" aria-hidden="true">arrow_back</span></a><h1 style="font-size:1.625rem">Parent consent</h1><span style="width:56px"></span></header>
+<p>Hello! Before Advit starts, we need a yes from a parent or lawful guardian. You choose each item. Nothing is ticked for you.</p>
+<div class="ux4g-kids-consent__never" role="note"><span class="ux4g-icon-outlined" aria-hidden="true">verified_user</span><span><strong>We never</strong> track your child, build a profile of their behaviour, or show them ads.</span></div>
+<ul class="ux4g-kids-consent__list">
+  <li class="ux4g-kids-consent__row"><input type="checkbox" id="c1" checked disabled aria-describedby="c1d"><label for="c1"><strong>Child's first name or nickname</strong><span id="c1d" class="ux4g-kids-field__hint">Needed to say hello. Stored on this phone only. Required.</span></label></li>
+  <li class="ux4g-kids-consent__row"><input type="checkbox" id="c2" aria-describedby="c2d"><label for="c2"><strong>Save story progress</strong><span id="c2d" class="ux4g-kids-field__hint">So the story starts where it stopped. Delete any time from Settings.</span></label></li>
+  <li class="ux4g-kids-consent__row"><input type="checkbox" id="c3" aria-describedby="c3d"><label for="c3"><strong>Send me a weekly reading summary</strong><span id="c3d" class="ux4g-kids-field__hint">To the parent only, never to the child.</span></label></li>
+</ul>
+<div class="ux4g-kids-card ux4g-kids-stack">
+  <h2 style="font-size:1.25rem">Parent check</h2>
+  <div class="ux4g-kids-field"><label for="ph">Parent mobile number</label><input id="ph" inputmode="tel" placeholder="98XXXXXXXX"><span class="ux4g-kids-field__hint">We send a one-time code to confirm you are the parent. Where your service supports a government-issued verification token, use that instead.</span></div>
+</div>
+<div class="ux4g-kids-grid-2">
+  <a class="ux4g-kids-btn ux4g-kids-btn--ghost" href="home.html">No thanks</a>
+  <a class="ux4g-kids-btn" href="home.html">I agree</a>
+</div>
+<p style="font-size:.9375rem;text-align:center">You can withdraw consent as easily as you gave it: Settings, then Privacy.</p>
+</body></html>

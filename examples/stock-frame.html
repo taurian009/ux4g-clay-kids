@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="clay">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock components · UX4G Clay Kids</title>
+<!-- 1. Stock UX4G 3.4.0 from the official CDN, pinned with its published SRI hash -->
+<link rel="stylesheet" href="https://cdn.ux4g.gov.in/UX4G@3.4.0/index.css" integrity="sha384-hn/iFlVdVAhK0ZgEJL7exzmNxZnnTnPsPxMAel2FfVz9jAHthyCPe8cEdCYa2cIx" crossorigin="anonymous">
+<!-- 2. Clay theme + skin + kids pack (one file) -->
+<link rel="stylesheet" href="../dist/ux4g-clay-kids.css">
+</head>
+<body style="margin:0;padding:20px;background:var(--ux4g-color-neutral-50);font-family:var(--ux4g-ff)">
+<style>.stack{display:flex;flex-direction:column;gap:14px}.row{display:flex;gap:10px;flex-wrap:wrap}</style>
+
+<div class="stack">
+ <div class="row"><button class="ux4g-btn-primary ux4g-btn-m">Apply now</button><button class="ux4g-btn-outline-primary ux4g-btn-m">Save draft</button><button class="ux4g-btn-tonal-primary ux4g-btn-m">Help</button><button class="ux4g-btn-danger ux4g-btn-m">Delete</button></div>
+ <div class="ux4g-card ux4g-card-solid ux4g-card-vertical"><div class="ux4g-card-header">Child scholarship</div><div class="ux4g-card-body">Check if your child can get a scholarship this year.</div></div>
+ <div class="ux4g-input-container ux4g-input-m ux4g-input-default"><label class="ux4g-label-m-default">Parent's name</label><div class="ux4g-input"><input class="ux4g-input-input" type="text" placeholder="Enter full name"></div></div>
+ <div class="ux4g-input-container ux4g-input-m ux4g-input-error"><label class="ux4g-label-m-default">Mobile number</label><div class="ux4g-input"><input class="ux4g-input-input" type="text" value="98765"></div><span class="ux4g-input-helper">Enter a 10 digit number</span></div>
+ <div class="ux4g-alert ux4g-alert-info"><span>Your application was saved.</span></div>
+ <label class="ux4g-switch ux4g-switch-m"><input type="checkbox" class="ux4g-switch-input" role="switch" checked><span class="ux4g-switch-control"><span class="ux4g-switch-track"><span class="ux4g-switch-thumb"></span></span></span><span class="ux4g-switch-content">SMS updates</span></label>
+ <label class="ux4g-checkbox ux4g-checkbox-m"><input type="checkbox" class="ux4g-checkbox-input" checked><span class="ux4g-radio-control"><span class="ux4g-checkmark"></span></span><span class="ux4g-checkbox-content">I am the parent or guardian</span></label>
+ <div class="ux4g-tab ux4g-tab-underline ux4g-tab-m"><ul class="ux4g-tab-list"><li class="ux4g-tab-item is-active">Details</li><li class="ux4g-tab-item">Documents</li><li class="ux4g-tab-item">Status</li></ul></div>
+</div>
+<script src="theme-from-query.js"></script>
+</body></html>

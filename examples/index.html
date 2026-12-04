@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="clay">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery · UX4G Clay Kids</title>
+<!-- 1. Stock UX4G 3.4.0 from the official CDN, pinned with its published SRI hash -->
+<link rel="stylesheet" href="https://cdn.ux4g.gov.in/UX4G@3.4.0/index.css" integrity="sha384-hn/iFlVdVAhK0ZgEJL7exzmNxZnnTnPsPxMAel2FfVz9jAHthyCPe8cEdCYa2cIx" crossorigin="anonymous">
+<!-- 2. Clay theme + skin + kids pack (one file) -->
+<link rel="stylesheet" href="../dist/ux4g-clay-kids.css">
+</head>
+<body style="margin:0;padding:24px;font-family:var(--ux4g-ff)">
+<style>.stack{display:flex;flex-direction:column;gap:14px}.row{display:flex;gap:10px;flex-wrap:wrap}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px}.panel{padding:20px;border-radius:12px;background:var(--ux4g-color-neutral-50)}h2.s{margin:36px 0 12px;font-size:1.75rem}.demo{max-width:480px}
+.ux4g-kids-screen{min-height:0;padding:20px;border-radius:24px}</style>
+<h1 style="margin:0 0 4px">UX4G Clay Kids</h1>
+<p style="margin:0 0 8px">A UX4G theme and child-safe component pack. Same markup, two looks. Left: stock UX4G 3.4.0. Right: <code>data-theme="clay"</code>.</p>
+
+<h2 class="s">1. The theme on stock UX4G components</h2>
+<div class="cols">
+ <figure style="margin:0"><figcaption><strong>UX4G default</strong></figcaption><iframe title="Stock UX4G components, default theme" src="stock-frame.html?theme=light" style="width:100%;height:760px;border:0;border-radius:12px"></iframe></figure>
+ <figure style="margin:0"><figcaption><strong>UX4G + clay</strong> (<code>&lt;html data-theme="clay"&gt;</code>)</figcaption><iframe title="Stock UX4G components, clay theme" src="stock-frame.html?theme=clay" style="width:100%;height:760px;border:0;border-radius:12px"></iframe></figure>
+</div>
+
+<div data-theme="clay">
+<h2 class="s">2. Kids pack, buttons and chips</h2>
+<div class="ux4g-kids-screen ux4g-kids-stack demo">
+ <div class="ux4g-kids-row"><button class="ux4g-kids-btn">Primary</button><button class="ux4g-kids-btn ux4g-kids-btn--secondary">Secondary</button><button class="ux4g-kids-btn ux4g-kids-btn--sun">Sun</button><button class="ux4g-kids-btn ux4g-kids-btn--ghost">Ghost</button><button class="ux4g-kids-btn" disabled>Disabled</button></div>
+ <div class="ux4g-kids-row"><button class="ux4g-kids-btn ux4g-kids-btn--lg"><span class="ux4g-icon-outlined">play_arrow</span>Large</button><button class="ux4g-kids-btn ux4g-kids-btn--icon" aria-label="Favourite"><span class="ux4g-icon-outlined">favorite</span></button><button class="ux4g-kids-btn ux4g-kids-btn--secondary" data-kids-hold="1200">Hold me</button></div>
+ <div class="ux4g-kids-row"><span class="ux4g-kids-chip ux4g-kids-chip--age">Ages 3 to 6</span><span class="ux4g-kids-chip ux4g-kids-chip--time">5 min</span><span class="ux4g-kids-chip">Hindi</span></div>
+</div>
+
+<h2 class="s">3. Cards, stories, stickers</h2>
+<div class="ux4g-kids-screen ux4g-kids-stack demo">
+ <a class="ux4g-kids-card ux4g-kids-story" href="#"><span class="ux4g-kids-story__art"><span class="ux4g-icon-outlined" style="font-size:inherit;width:auto;height:auto">pets</span></span><span><span class="ux4g-kids-story__title">The Elephant Who Lost His Umbrella</span><span class="ux4g-kids-story__meta"><span class="ux4g-kids-chip ux4g-kids-chip--age">Ages 3 to 6</span></span></span></a>
+ <div class="ux4g-kids-grid-2"><div class="ux4g-kids-card ux4g-kids-card--blue">Blue card</div><div class="ux4g-kids-card ux4g-kids-card--orange">Orange card</div></div>
+ <div class="ux4g-kids-row"><span class="ux4g-kids-sticker"><span class="ux4g-icon-outlined" style="font-size:inherit;width:auto;height:auto">flutter_dash</span></span><span class="ux4g-kids-sticker" data-locked><span class="ux4g-icon-outlined" style="font-size:inherit;width:auto;height:auto">bedtime</span></span></div>
+</div>
+
+<h2 class="s">4. Avatars, stars, rings, bars</h2>
+<div class="ux4g-kids-screen ux4g-kids-stack demo">
+ <div class="ux4g-kids-row"><span class="ux4g-kids-avatar"><span class="ux4g-kids-eye"></span><span class="ux4g-kids-eye"></span></span><span class="ux4g-kids-avatar ux4g-kids-avatar--blue"><span class="ux4g-kids-eye"></span><span class="ux4g-kids-eye"></span></span><span class="ux4g-kids-avatar ux4g-kids-avatar--sun"><span class="ux4g-kids-eye"></span><span class="ux4g-kids-eye"></span></span><span class="ux4g-kids-avatar ux4g-kids-avatar--green"><span class="ux4g-kids-eye"></span><span class="ux4g-kids-eye"></span></span></div>
+ <div class="ux4g-kids-stars ux4g-kids-stars--lg" role="img" aria-label="3 of 5 stars"><span class="ux4g-kids-star" data-on></span><span class="ux4g-kids-star" data-on></span><span class="ux4g-kids-star" data-on></span><span class="ux4g-kids-star"></span><span class="ux4g-kids-star"></span></div>
+ <div class="ux4g-kids-row"><div class="ux4g-kids-ring" style="--value:60" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Week"><span>60%</span></div><div class="ux4g-kids-ring ux4g-kids-ring--sun" style="--value:35" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100" aria-label="Sun"><span>35%</span></div><div class="ux4g-kids-ring ux4g-kids-ring--orange" style="--value:85" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Orange"><span>85%</span></div></div>
+ <div class="ux4g-kids-bar" style="--value:70" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"><span></span></div>
+</div>
+
+<h2 class="s">5. Navigation and feedback</h2>
+<div class="ux4g-kids-screen ux4g-kids-stack demo">
+ <div class="ux4g-kids-pills"><button class="ux4g-kids-pill" aria-selected="true">All</button><button class="ux4g-kids-pill" aria-selected="false">Animals</button><button class="ux4g-kids-pill" aria-selected="false">Bedtime</button></div>
+ <ol class="ux4g-kids-dots" aria-label="Page 2 of 5"><li></li><li aria-current="step"></li><li></li><li></li></ol>
+ <nav class="ux4g-kids-nav" style="position:static;border-radius:28px" aria-label="Demo nav"><a class="ux4g-kids-nav__item" href="#" aria-current="page"><span class="ux4g-icon-outlined">home</span>Home</a><a class="ux4g-kids-nav__item" href="#"><span class="ux4g-icon-outlined">auto_stories</span>Stories</a><a class="ux4g-kids-nav__item" href="#"><span class="ux4g-icon-outlined">star</span>Stars<span class="ux4g-kids-nav__badge">2</span></a><button class="ux4g-kids-nav__item"><span class="ux4g-icon-outlined">lock</span>Parents</button></nav>
+ <div class="ux4g-kids-toast"><span class="ux4g-icon-outlined ux4g-kids-toast__icon">check_circle</span><span>Story saved</span><button type="button">OK</button></div>
+ <div class="ux4g-kids-toast ux4g-kids-toast--oops"><span class="ux4g-icon-outlined ux4g-kids-toast__icon">sentiment_neutral</span><span>Oops, no internet. Try again?</span><button type="button">OK</button></div>
+ <div class="ux4g-kids-empty ux4g-kids-card"><span class="ux4g-kids-avatar ux4g-kids-avatar--lg ux4g-kids-avatar--blue"><span class="ux4g-kids-eye"></span><span class="ux4g-kids-eye"></span></span><h3>No stories yet</h3><p>Ask a grown-up to download some for the car.</p><button class="ux4g-kids-btn">Show me</button></div>
+ <div class="ux4g-kids-row"><span class="ux4g-kids-loader" aria-label="Loading"><span></span><span></span></span><button class="ux4g-kids-btn" data-kids-toast="Yay, a toast!">Pop a toast</button><button class="ux4g-kids-btn ux4g-kids-btn--ghost" data-kids-gate="true">Parent gate</button></div>
+</div>
+
+<h2 class="s">6. Safety: consent, fields, switches</h2>
+<div class="ux4g-kids-screen ux4g-kids-stack demo">
+ <div class="ux4g-kids-consent__never"><span class="ux4g-icon-outlined">verified_user</span><span><strong>We never</strong> track your child or show ads.</span></div>
+ <ul class="ux4g-kids-consent__list"><li class="ux4g-kids-consent__row"><input type="checkbox" id="g1"><label for="g1"><strong>Save story progress</strong><span class="ux4g-kids-field__hint">Delete any time.</span></label></li></ul>
+ <div class="ux4g-kids-field"><label for="g2">Nickname</label><input id="g2" placeholder="Type here"><span class="ux4g-kids-field__hint">First name or a nickname is fine.</span></div>
+ <label class="ux4g-kids-toggle"><span><strong>Bedtime mode</strong></span><input type="checkbox" role="switch" checked><span class="ux4g-kids-toggle__track"><span class="ux4g-kids-toggle__thumb"></span></span></label>
+ <div class="ux4g-kids-timebox"><button class="ux4g-kids-btn ux4g-kids-btn--icon" aria-label="Less"><span class="ux4g-icon-outlined">remove</span></button><div><output>30</output><small>minutes a day</small></div><button class="ux4g-kids-btn ux4g-kids-btn--icon" aria-label="More"><span class="ux4g-icon-outlined">add</span></button></div>
+</div>
+</div>
+<script src="../dist/ux4g-kids.js"></script>
+</body></html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="clay">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parent gate · UX4G Clay Kids</title>
+<!-- 1. Stock UX4G 3.4.0 from the official CDN, pinned with its published SRI hash -->
+<link rel="stylesheet" href="https://cdn.ux4g.gov.in/UX4G@3.4.0/index.css" integrity="sha384-hn/iFlVdVAhK0ZgEJL7exzmNxZnnTnPsPxMAel2FfVz9jAHthyCPe8cEdCYa2cIx" crossorigin="anonymous">
+<!-- 2. Clay theme + skin + kids pack (one file) -->
+<link rel="stylesheet" href="../../dist/ux4g-clay-kids.css">
+</head>
+<body class="ux4g-kids-screen ux4g-kids-stack" style="gap:18px">
+<header class="ux4g-kids-header"><a class="ux4g-kids-btn ux4g-kids-btn--icon ux4g-kids-btn--ghost" href="home.html" aria-label="Back to home"><span class="ux4g-icon-outlined" aria-hidden="true">arrow_back</span></a><h1>Grown-ups</h1><span style="width:56px"></span></header>
+<section class="ux4g-kids-card ux4g-kids-card--blue ux4g-kids-stack" style="align-items:center;text-align:center">
+  <span class="ux4g-kids-avatar ux4g-kids-avatar--lg ux4g-kids-avatar--sun" aria-hidden="true"><span class="ux4g-kids-eye"></span><span class="ux4g-kids-eye"></span></span>
+  <h2>This part is for parents</h2>
+  <p>Settings, screen time and privacy choices live here. A quick question keeps little fingers out.</p>
+  <button class="ux4g-kids-btn ux4g-kids-btn--lg ux4g-kids-btn--block" data-kids-gate="settings.html"><span class="ux4g-icon-outlined" aria-hidden="true">lock_open</span>Open for grown-ups</button>
+</section>
+<section class="ux4g-kids-card ux4g-kids-stack">
+  <h2>Leaving the app?</h2>
+  <div class="ux4g-kids-leave ux4g-kids-stack">
+    <p>This link goes to another website. Ask a grown-up first.</p>
+    <span class="ux4g-kids-leave__url">https://example.gov.in/guide</span>
+    <button class="ux4g-kids-btn ux4g-kids-btn--secondary ux4g-kids-btn--block" data-kids-hold="1200"><span class="ux4g-icon-outlined" aria-hidden="true">touch_app</span>Hold to open</button>
+    <p style="font-size:.9375rem">Press and hold, or hold Space on a keyboard.</p>
+  </div>
+</section>
+<script src="../../dist/ux4g-kids.js"></script>
+</body></html>

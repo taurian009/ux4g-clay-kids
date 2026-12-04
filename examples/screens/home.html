@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="clay">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · UX4G Clay Kids</title>
+<!-- 1. Stock UX4G 3.4.0 from the official CDN, pinned with its published SRI hash -->
+<link rel="stylesheet" href="https://cdn.ux4g.gov.in/UX4G@3.4.0/index.css" integrity="sha384-hn/iFlVdVAhK0ZgEJL7exzmNxZnnTnPsPxMAel2FfVz9jAHthyCPe8cEdCYa2cIx" crossorigin="anonymous">
+<!-- 2. Clay theme + skin + kids pack (one file) -->
+<link rel="stylesheet" href="../../dist/ux4g-clay-kids.css">
+</head>
+<body class="ux4g-kids-screen ux4g-kids-stack" style="gap:18px">
+<header class="ux4g-kids-header">
+  <div class="ux4g-kids-row">
+    <span class="ux4g-kids-avatar ux4g-kids-avatar--blue" aria-hidden="true"><span class="ux4g-kids-eye"></span><span class="ux4g-kids-eye"></span></span>
+    <div><p style="font-size:.9375rem">Good evening,</p><h1 style="font-size:1.625rem">Advit!</h1></div>
+  </div>
+  <div class="ux4g-kids-stars ux4g-kids-stars--sm" id="topstars" aria-label="3 of 5 stars"><span class="ux4g-kids-star" data-on></span><span class="ux4g-kids-star" data-on></span><span class="ux4g-kids-star" data-on></span><span class="ux4g-kids-star"></span><span class="ux4g-kids-star"></span></div>
+</header>
+
+<section class="ux4g-kids-card ux4g-kids-card--sun ux4g-kids-stack" aria-labelledby="today">
+  <h2 id="today">Today's story</h2>
+  <a class="ux4g-kids-story" href="story.html" style="padding:0">
+    <span class="ux4g-kids-story__art" aria-hidden="true"><span class="ux4g-icon-outlined" style="font-size:inherit;width:auto;height:auto">pets</span></span>
+    <span><span class="ux4g-kids-story__title">The Elephant Who Lost His Umbrella</span>
+      <span class="ux4g-kids-story__meta"><span class="ux4g-kids-chip ux4g-kids-chip--age">Ages 3 to 6</span><span class="ux4g-kids-chip ux4g-kids-chip--time">5 min</span></span></span>
+  </a>
+  <a class="ux4g-kids-btn ux4g-kids-btn--lg ux4g-kids-btn--block" href="story.html"><span class="ux4g-icon-outlined" aria-hidden="true">play_arrow</span>Read together</a>
+</section>
+
+<section class="ux4g-kids-stack" aria-labelledby="more"><h2 id="more">More stories</h2>
+  <div class="ux4g-kids-pills" role="tablist" aria-label="Story types">
+    <button class="ux4g-kids-pill" role="tab" aria-selected="true">All</button><button class="ux4g-kids-pill" role="tab" aria-selected="false">Animals</button><button class="ux4g-kids-pill" role="tab" aria-selected="false">Bedtime</button><button class="ux4g-kids-pill" role="tab" aria-selected="false">Festivals</button>
+  </div>
+  <a class="ux4g-kids-card ux4g-kids-story" href="story.html"><span class="ux4g-kids-story__art" style="background-color:var(--k-primary-soft)" aria-hidden="true"><span class="ux4g-icon-outlined" style="font-size:inherit;width:auto;height:auto">air</span></span><span><span class="ux4g-kids-story__title">Makar Sankranti Kite Day</span><span class="ux4g-kids-story__meta"><span class="ux4g-kids-chip ux4g-kids-chip--age">Ages 4 to 7</span><span class="ux4g-kids-chip ux4g-kids-chip--time">7 min</span></span></span></a>
+  <a class="ux4g-kids-card ux4g-kids-story" href="story.html"><span class="ux4g-kids-story__art" style="background-color:var(--k-orange-soft)" aria-hidden="true"><span class="ux4g-icon-outlined" style="font-size:inherit;width:auto;height:auto">bedtime</span></span><span><span class="ux4g-kids-story__title">Chanda Mama and the Sleepy Stars</span><span class="ux4g-kids-story__meta"><span class="ux4g-kids-chip ux4g-kids-chip--age">Ages 2 to 5</span><span class="ux4g-kids-chip ux4g-kids-chip--time">4 min</span></span></span></a>
+  <div class="ux4g-kids-card ux4g-kids-story ux4g-kids-story--locked" aria-disabled="true"><span class="ux4g-kids-story__art" aria-hidden="true"><span class="ux4g-icon-outlined" style="font-size:inherit;width:auto;height:auto">lock</span></span><span><span class="ux4g-kids-story__title">Tomorrow's story</span><span class="ux4g-kids-story__meta"><span class="ux4g-kids-chip">Opens at 7 am</span></span></span></div>
+</section>
+
+<nav class="ux4g-kids-nav" aria-label="Main">
+  <a class="ux4g-kids-nav__item" href="home.html" aria-current="page"><span class="ux4g-icon-outlined" aria-hidden="true">home</span>Home</a>
+  <a class="ux4g-kids-nav__item" href="story.html"><span class="ux4g-icon-outlined" aria-hidden="true">auto_stories</span>Stories</a>
+  <a class="ux4g-kids-nav__item" href="rewards.html"><span class="ux4g-icon-outlined" aria-hidden="true">star</span>Stars<span class="ux4g-kids-nav__badge" aria-label="2 new">2</span></a>
+  <button class="ux4g-kids-nav__item ux4g-kids-nav__item--grownup" data-kids-gate="settings.html"><span class="ux4g-icon-outlined" aria-hidden="true">lock</span>Parents</button>
+</nav>
+<script src="../../dist/ux4g-kids.js"></script>
+</body></html>

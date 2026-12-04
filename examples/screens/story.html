@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="clay">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story · UX4G Clay Kids</title>
+<!-- 1. Stock UX4G 3.4.0 from the official CDN, pinned with its published SRI hash -->
+<link rel="stylesheet" href="https://cdn.ux4g.gov.in/UX4G@3.4.0/index.css" integrity="sha384-hn/iFlVdVAhK0ZgEJL7exzmNxZnnTnPsPxMAel2FfVz9jAHthyCPe8cEdCYa2cIx" crossorigin="anonymous">
+<!-- 2. Clay theme + skin + kids pack (one file) -->
+<link rel="stylesheet" href="../../dist/ux4g-clay-kids.css">
+</head>
+<body class="ux4g-kids-screen ux4g-kids-stack" style="gap:16px">
+<header class="ux4g-kids-header">
+  <a class="ux4g-kids-btn ux4g-kids-btn--icon ux4g-kids-btn--ghost" href="home.html" aria-label="Back to home"><span class="ux4g-icon-outlined" aria-hidden="true">arrow_back</span></a>
+  <ol class="ux4g-kids-dots" aria-label="Page 2 of 5"><li></li><li aria-current="step"></li><li></li><li></li><li></li></ol>
+  <button class="ux4g-kids-btn ux4g-kids-btn--icon ux4g-kids-btn--sun" data-kids-read="#page" aria-label="Read this page aloud"><span class="ux4g-icon-outlined" aria-hidden="true">volume_up</span></button>
+</header>
+<div class="ux4g-kids-card ux4g-kids-card--sun" style="display:flex;gap:12px;align-items:center;justify-content:center;height:200px;font-size:96px" aria-hidden="true"><span class="ux4g-icon-outlined" style="font-size:inherit;width:auto;height:auto">pets</span><span class="ux4g-icon-outlined" style="font-size:inherit;width:auto;height:auto">umbrella</span></div>
+<article class="ux4g-kids-card ux4g-kids-stack">
+  <h1 style="font-size:1.625rem">The Elephant Who Lost His Umbrella</h1>
+  <p id="page">Bholu the elephant looked left and right. His red umbrella was gone! "Who took it?" he asked the sleepy crow. "Caw," said the crow. "Look up!" And there it was, hanging high on the neem tree.</p>
+  <div class="ux4g-kids-reader" role="group" aria-label="Text size">
+    <button class="ux4g-kids-btn ux4g-kids-btn--ghost" data-kids-text="normal" aria-label="Normal text">A</button>
+    <button class="ux4g-kids-btn ux4g-kids-btn--ghost" data-kids-text="large" aria-label="Large text" style="font-size:1.375rem">A</button>
+    <button class="ux4g-kids-btn ux4g-kids-btn--ghost" data-kids-text="xlarge" aria-label="Extra large text" style="font-size:1.75rem">A</button>
+  </div>
+</article>
+<div class="ux4g-kids-grid-2">
+  <a class="ux4g-kids-btn ux4g-kids-btn--ghost" href="home.html"><span class="ux4g-icon-outlined" aria-hidden="true">arrow_back</span>Before</a>
+  <a class="ux4g-kids-btn" href="rewards.html">Next<span class="ux4g-icon-outlined" aria-hidden="true">arrow_forward</span></a>
+</div>
+<div class="ux4g-kids-row" style="justify-content:center"><span class="ux4g-kids-tip"><button class="ux4g-kids-btn ux4g-kids-btn--ghost" aria-describedby="tp"><span class="ux4g-icon-outlined" aria-hidden="true">help</span>Need help?</button><span class="ux4g-kids-tip__bubble" role="tooltip" id="tp">Tap the speaker and I will read it to you.</span></span></div>
+<script src="../../dist/ux4g-kids.js"></script>
+</body></html>
