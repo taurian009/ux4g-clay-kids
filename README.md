@@ -85,3 +85,7 @@ MIT for the code (same as UX4G web). Fredoka is SIL Open Font License 1.1 (`src/
 ## CI
 
 `docs/ci.yml.example` is a ready GitHub Actions workflow. Copy it to `.github/workflows/ci.yml` (the token used to publish this repo had no `workflow` scope, so it is not installed).
+
+## Pitch material
+
+`pitch/one-pager.pdf` (A4) and `pitch/deck.pdf` (9 slides) are for the proposal route to the UX4G team. HTML sources sit beside them (`one-pager.html`, `deck.html`, `pitch.css`); edit and re-print from Chrome. Contact details in both are placeholders.

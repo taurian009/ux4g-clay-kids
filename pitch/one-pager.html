@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>UX4G Clay Kids: one-pager</title>
+<link rel="stylesheet" href="pitch.css">
+<style>@page { size: A4; margin: 0 } body { width: 210mm; height: 297mm; padding: 11mm 14mm; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; line-height: 1.35 }
+h1 { font-size: 26px } h2 { font-size: 17px; margin-bottom: 6px } .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px } ul { padding-left: 18px } li { margin: 2px 0 }
+.shots { width: 100%; height: 50mm; object-fit: cover; object-position: top; border-radius: 14px; border: 3px solid var(--line) }.card{padding:12px 18px} table{font-size:12.5px} td,th{padding:4px 8px}</style></head><body>
+<header><span class="pill">Proposal for the UX4G team (MeitY / NeGD)</span>
+<h1 style="margin-top:8px">A child-safe layer for India's national design system</h1>
+<p style="margin-top:6px;font-size:15px">UX4G has no answer yet for services where the user is a child, or a parent acting for one. We built it, tested it, and found two accessibility gaps in stock UX4G on the way. It is open source (MIT) and ready for review.</p></header>
+
+<img class="shots" src="screens-mobile.png" alt="Four mobile screens in the clay theme: home, story, stars and the parent gate">
+
+<div class="cols">
+ <section class="card blue"><h2>The gap</h2><ul>
+  <li>60+ UX4G components, three brand themes, none for children or parental consent.</li>
+  <li>Section 9 of the DPDP Act, 2023: verifiable parental consent for under-18s, and no tracking or behavioural monitoring of children. Child-data duties are listed to start 13 May 2027 (verify in the Gazette).</li>
+  <li>Every ministry building for Poshan, schools, scholarships or immunisation will solve this alone, or not at all.</li></ul></section>
+ <section class="card sun"><h2>What we built</h2><ul>
+  <li><b>Theme <span class="mono">clay</span></b>, a fourth UX4G theme, same shape as neel, gul, rekh. No component changes.</li>
+  <li><b>20+ kids components</b>: parent gate, consent list, hold-to-confirm, bottom nav, toasts, stars, screen-time controls. 56px targets.</li>
+  <li><b>Guidelines + DPDP checklist</b> written as UI decisions.</li>
+  <li><b>48 automated checks</b>, all passing: contrast, touch targets, 320px reflow, focus trap, no HTML injection.</li></ul></section>
+</div>
+
+<section class="card orange"><h2>What we found in UX4G 3.4.0 (measured, with a four-line fix)</h2>
+<table><tr><th>Component</th><th>Today</th><th>WCAG AA needs</th><th>Fix</th></tr>
+<tr><td>Info alert text</td><td><b>1.90:1</b></td><td>4.5:1</td><td rowspan="4">Use the <span class="mono">--ux4g-text-status-*</span> tokens UX4G already ships: 5.25, 4.51, 8.24, 8.25</td></tr>
+<tr><td>Warning alert text</td><td><b>1.98:1</b></td><td>4.5:1</td></tr>
+<tr><td>Success / error alert text</td><td><b>3.97 / 4.02:1</b></td><td>4.5:1</td></tr>
+<tr><td>Danger button</td><td><b>4.38:1</b></td><td>4.5:1</td></tr></table>
+<small class="n">Measured 5 Dec 2026 on cdn.ux4g.gov.in UX4G@3.4.0 with computed colours in headless Chrome. Source: src/components/alert.css, lines 13 to 37.</small></section>
+
+<div class="cols">
+ <section class="card green"><h2>The ask</h2><ol style="padding-left:18px">
+  <li>Review the two contrast fixes (small PR to <span class="mono">alert.css</span> and <span class="mono">button.css</span>).</li>
+  <li>Consider <span class="mono">theme-clay.css</span> as a fourth theme.</li>
+  <li>Pilot the kids pack on one child-facing service, with parents in the loop.</li></ol></section>
+ <section class="card"><h2>Honest limits</h2><ul>
+  <li>The parent gate is a speed bump. Real consent needs a backend (OTP or a government token).</li>
+  <li>Screen-reader and forced-colours passes are still to be done by hand.</li>
+  <li>Fredoka covers Latin only. Indian scripts fall back to UX4G's Noto Sans and need a native-reader review.</li></ul></section>
+</div>
+<footer style="margin-top:auto;display:flex;justify-content:space-between;align-items:end;font-size:12px">
+ <div><b>Code, docs, runnable gallery:</b> github.com/taurian009/ux4g-clay-kids<br>Independent community contribution, not affiliated with or endorsed by MeitY, NeGD or the UX4G team.</div>
+ <div style="text-align:right"><b>Ankit Dubey</b>, UX designer, Bengaluru<br>[contact details to add]</div></footer>
+</body></html>

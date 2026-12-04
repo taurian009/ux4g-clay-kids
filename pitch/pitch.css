@@ -1,0 +1,11 @@
+@font-face { font-family: Fredoka; src: url("../src/fonts/Fredoka.ttf"); font-weight: 300 700; }
+:root { --ink:#2a2420; --blue:#1f66a3; --blue-d:#153c60; --orange:#b84e10; --sun:#f2d21b; --sand:#f8f3e6; --cream:#fffcf3; --line:#cbbca0; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: Fredoka, "Noto Sans", sans-serif; color: var(--ink); background: var(--sand); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h1,h2,h3 { font-weight: 600; line-height: 1.1; }
+.card { background: var(--cream); border: 3px solid var(--line); border-radius: 24px 30px 26px 32px / 30px 24px 32px 26px; box-shadow: 3px 5px 0 rgba(60,30,10,.25); padding: 18px 22px; }
+.blue { background: #dcebf8; border-color: var(--blue); } .sun { background: #fcf3b8; border-color: #7d6500; } .orange { background: #ffe3cc; border-color: var(--orange); } .green { background: #dcefdc; border-color: #2e7d32; }
+.pill { display: inline-block; padding: 3px 14px; border: 2px solid var(--blue); border-radius: 999px; background: #dcebf8; font-size: 13px; font-weight: 600; }
+.mono { font-family: ui-monospace, monospace; font-size: .85em; }
+small.n { font-size: 11px; color: #594b3a; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; } td, th { text-align: left; padding: 6px 10px; border-bottom: 2px solid var(--line); } th { font-weight: 600; }
