@@ -6,7 +6,7 @@ Target: WCAG 2.2 AA for the clay theme and the kids pack. Services that must mee
 
 | Check | Where | Result |
 |---|---|---|
-| 19 colour pairs from the palette (text, fills, focus ring) | `python3 scripts/check-contrast.py` | all pass |
+| 28 colour pairs: palette text and fills, focus ring, and ink or white text on the grainy clay fills (checked at the darkest part of the texture) | `python3 scripts/check-contrast.py` | all pass |
 | Stock alerts and buttons under `data-theme="clay"` meet 4.5:1 | `test/e2e.py` | pass |
 | No horizontal scroll at 320px on all 7 screens | `test/e2e.py` | pass |
 | Every control at least 48px | `test/e2e.py` | pass |
@@ -25,7 +25,7 @@ Target: WCAG 2.2 AA for the clay theme and the kids pack. Services that must mee
 
 ## Focus
 
-Every `ux4g-kids-*` element gets a 3px dark outline with a yellow halo on `:focus-visible`. The halo is for low vision; the dark outline gives 3:1 against any surface in the palette.
+Every `ux4g-kids-*` element gets a 4px dashed ink outline on `:focus-visible` (the clay-design-system focus style). Ink gives well over 3:1 against every clay fill and the sand slab.
 
 ## Colour is never alone
 

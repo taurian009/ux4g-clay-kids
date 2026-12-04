@@ -15,7 +15,7 @@ UX4G ships its design tokens as CSS custom properties in cascade layers. Primiti
 
 ## What `clay-skin.css` adds (optional)
 
-Grain texture, rope borders, clay shadows, a dent on press, kids-friendly input size. It is unlayered so it beats UX4G's layers without `!important`. It also fixes the contrast problems listed in [UPSTREAM-FINDINGS.md](UPSTREAM-FINDINGS.md).
+Solid clay fills with grain texture, rope borders, clay shadows, a dent on press, kids-friendly input size. Every colour is a `--clay-*` token (yellow, orange, red, green, blue, white, sand, ink, each with a deep edge colour) copied from clay-design-system. It is unlayered so it beats UX4G's layers without `!important`. It also fixes the contrast problems listed in [UPSTREAM-FINDINGS.md](UPSTREAM-FINDINGS.md).
 
 ## Isolated mode
 

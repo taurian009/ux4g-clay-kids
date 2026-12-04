@@ -2,12 +2,14 @@
 
 A **UX4G theme** and a **child-safe component pack**, built on [UX4G Design System 3.x](https://github.com/ux4g-negd/web_design_system) (the Government of India design system).
 
-- `data-theme="clay"`: a warm, plasticine look for every stock UX4G component. Same shape as the official `neel`, `gul` and `rekh` themes, so it drops in the same way.
+- `data-theme="clay"`: a hand-sculpted plasticine look for every stock UX4G component: solid modelling-clay colour, thumbprint grain, rolled-rope edges, squashy shapes, chunky Fredoka type. It matches [clay-design-system](https://github.com/taurian009/clay-design-system). Same shape as the official `neel`, `gul` and `rekh` themes, so it drops in the same way.
 - `ux4g-kids-*`: 20+ components for services that children use or that are made for parents of young children: parent gate, DPDP-style consent, hold-to-confirm, bottom nav, toasts, rewards, screen-time controls, 56px touch targets.
 
 > Independent community contribution. Not affiliated with or endorsed by MeitY, NeGD or the UX4G team. Built to be proposed upstream (see [docs/PROPOSAL.md](docs/PROPOSAL.md)).
 
 ![Kids screens](docs/screens-mobile.png)
+
+![Stock UX4G on the left, the same markup with data-theme="clay" on the right](docs/compare.png)
 
 ## Try it in 30 seconds (no build, no npm)
 
@@ -26,7 +28,7 @@ Or open `examples/index.html` straight from disk. The examples load UX4G 3.4.0 f
 <head>
   <link rel="stylesheet" href="https://cdn.ux4g.gov.in/UX4G@3.4.0/index.css"
         integrity="sha384-hn/iFlVdVAhK0ZgEJL7exzmNxZnnTnPsPxMAel2FfVz9jAHthyCPe8cEdCYa2cIx" crossorigin="anonymous">
-  <link rel="stylesheet" href="dist/ux4g-clay-kids.css">   <!-- theme + skin + kids pack, 30 KB -->
+  <link rel="stylesheet" href="dist/ux4g-clay-kids.css">   <!-- theme + skin + kids pack, 41 KB -->
 </head>
 <body>
   <button class="ux4g-btn-primary ux4g-btn-m">Stock UX4G button, now clay</button>

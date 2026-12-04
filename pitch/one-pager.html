@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>UX4G Clay Kids: one-pager</title>
-<link rel="stylesheet" href="pitch.css">
-<style>@page { size: A4; margin: 0 } body { width: 210mm; height: 297mm; padding: 11mm 14mm; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; line-height: 1.35 }
-h1 { font-size: 26px } h2 { font-size: 17px; margin-bottom: 6px } .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px } ul { padding-left: 18px } li { margin: 2px 0 }
-.shots { width: 100%; height: 50mm; object-fit: cover; object-position: top; border-radius: 14px; border: 3px solid var(--line) }.card{padding:12px 18px} table{font-size:12.5px} td,th{padding:4px 8px}</style></head><body>
+<!DOCTYPE html><html lang="en" data-theme="clay"><head><meta charset="utf-8"><title>UX4G Clay Kids: one-pager</title>
+<link rel="stylesheet" href="../dist/ux4g-clay-kids.css"><link rel="stylesheet" href="pitch.css">
+<style>@page { size: A4; margin: 0 } body { width: 210mm; height: 297mm; padding: 9mm 13mm; display: flex; flex-direction: column; gap: 7px; font-size: 12px; line-height: 1.3 }
+h1 { font-size: 24px } h2 { font-size: 17px; margin-bottom: 6px } .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px } ul { padding-left: 18px } li { margin: 2px 0 }
+.shots { width: 100%; height: 40mm; object-fit: cover; object-position: top; border-radius: 16px; box-shadow: var(--clay-lift) }.card{padding:14px 22px} table{font-size:12px} td,th{padding:4px 8px}</style></head><body>
 <header><span class="pill">Proposal for the UX4G team (MeitY / NeGD)</span>
 <h1 style="margin-top:8px">A child-safe layer for India's national design system</h1>
 <p style="margin-top:6px;font-size:15px">UX4G has no answer yet for services where the user is a child, or a parent acting for one. We built it, tested it, and found two accessibility gaps in stock UX4G on the way. It is open source (MIT) and ready for review.</p></header>
@@ -21,7 +21,7 @@ h1 { font-size: 26px } h2 { font-size: 17px; margin-bottom: 6px } .cols { displa
   <li><b>48 automated checks</b>, all passing: contrast, touch targets, 320px reflow, focus trap, no HTML injection.</li></ul></section>
 </div>
 
-<section class="card orange"><h2>What we found in UX4G 3.4.0 (measured, with a four-line fix)</h2>
+<section class="card"><h2>What we found in UX4G 3.4.0 (measured, with a four-line fix)</h2>
 <table><tr><th>Component</th><th>Today</th><th>WCAG AA needs</th><th>Fix</th></tr>
 <tr><td>Info alert text</td><td><b>1.90:1</b></td><td>4.5:1</td><td rowspan="4">Use the <span class="mono">--ux4g-text-status-*</span> tokens UX4G already ships: 5.25, 4.51, 8.24, 8.25</td></tr>
 <tr><td>Warning alert text</td><td><b>1.98:1</b></td><td>4.5:1</td></tr>
@@ -39,7 +39,7 @@ h1 { font-size: 26px } h2 { font-size: 17px; margin-bottom: 6px } .cols { displa
   <li>Screen-reader and forced-colours passes are still to be done by hand.</li>
   <li>Fredoka covers Latin only. Indian scripts fall back to UX4G's Noto Sans and need a native-reader review.</li></ul></section>
 </div>
-<footer style="margin-top:auto;display:flex;justify-content:space-between;align-items:end;font-size:12px">
+<footer style="margin-top:auto;padding:0 6px;display:flex;justify-content:space-between;align-items:end;font-size:12px">
  <div><b>Code, docs, runnable gallery:</b> github.com/taurian009/ux4g-clay-kids<br>Independent community contribution, not affiliated with or endorsed by MeitY, NeGD or the UX4G team.</div>
  <div style="text-align:right"><b>Ankit Dubey</b>, UX designer, Bengaluru<br>[contact details to add]</div></footer>
 </body></html>

@@ -8,43 +8,45 @@
 :root {
   --k-target: 56px;
   --k-gap: 12px;
-  --k-ink: var(--ux4g-color-neutral-900, #2a2420);
-  --k-surface: var(--ux4g-color-neutral-0, #fff);
-  --k-page: var(--ux4g-color-neutral-50, #f8f3e6);
-  --k-primary: var(--ux4g-color-primary-600, #1f66a3);
-  --k-primary-deep: var(--ux4g-color-primary-800, #153c60);
-  --k-primary-soft: var(--ux4g-color-primary-100, #dcebf8);
-  --k-orange: var(--ux4g-color-secondary-600, #b84e10);
-  --k-orange-soft: var(--ux4g-color-secondary-100, #ffe3cc);
-  --k-sun: var(--ux4g-color-tertiary-300, #f2d21b);
-  --k-sun-soft: var(--ux4g-color-tertiary-100, #fcf3b8);
-  --k-green: var(--ux4g-color-green-600, #2e7d32);
-  --k-green-soft: var(--ux4g-color-green-100, #dcefdc);
-  --k-red: var(--ux4g-color-red-600, #c62828);
-  --k-radius: var(--clay-radius-lump, 24px);
+  --k-ink: var(--clay-ink, #2a2420);
+  --k-white: var(--clay-white, #f4efe2);
+  --k-surface: var(--clay-white, #f4efe2);
+  --k-primary: var(--clay-blue, #2a70aa);       --k-primary-deep: var(--clay-blue-deep, #194a78);
+  --k-red: var(--clay-red, #d0292b);            --k-red-deep: var(--clay-red-deep, #8f1e24);
+  --k-orange: var(--clay-orange, #f8a455);      --k-orange-deep: var(--clay-orange-deep, #a8420c);
+  --k-sun: var(--clay-yellow, #f2d21b);         --k-sun-deep: var(--clay-yellow-deep, #c9a600);
+  --k-green: var(--clay-green, #3a7932);        --k-green-deep: var(--clay-green-deep, #25571f);
+  --k-sand: var(--clay-sand, #d9b184);          --k-sand-deep: var(--clay-sand-deep, #9e7248);
+  --k-radius: var(--clay-radius-lump, 28px);
   --k-radius-s: var(--clay-radius-small, 12px);
-  --k-lift: var(--clay-lift, 0 4px 0 rgba(0,0,0,.18), 0 8px 16px rgba(0,0,0,.12));
-  --k-lift-s: var(--clay-lift-sm, 0 2px 0 rgba(0,0,0,.18), 0 4px 8px rgba(0,0,0,.12));
-  --k-dent: var(--clay-dent, inset 0 3px 6px rgba(0,0,0,.3));
-  --k-sheen: var(--clay-sheen, inset 0 2px 3px rgba(255,255,255,.4), inset 0 -3px 5px rgba(0,0,0,.2));
+  --k-pill: var(--clay-radius-pill, 40px);
+  --k-wobble: var(--clay-radius-wobble, 999px);
+  --k-blob: var(--clay-radius-blob, 46% 54% 50% 50% / 55% 48% 52% 45%);
+  --k-lift: var(--clay-lift, 3px 5px 0 rgba(60,30,10,.35), 6px 12px 16px rgba(60,30,10,.35));
+  --k-lift-s: var(--clay-lift-sm, 2px 3px 0 rgba(60,30,10,.35), 3px 6px 8px rgba(60,30,10,.3));
+  --k-dent: var(--clay-dent, inset 3px 4px 6px rgba(40,15,0,.45));
+  --k-sheen: var(--clay-sheen, inset 3px 3px 5px rgba(255,245,200,.45), inset -4px -5px 8px rgba(70,20,0,.3));
   --k-grain: var(--clay-grain, none);
-  --k-rope: var(--clay-rope, 3px);
+  --k-rope: var(--clay-rope, 6px);
+  --k-slab: var(--clay-slab, var(--clay-sand, #d9b184));
   --k-font: var(--ux4g-ff, "Noto Sans", system-ui, sans-serif);
 }
+/* A sculpted lump: set --c (colour) and --cd (deep edge); grain is multiplied over the solid colour */
+.ux4g-kids-lump { background: var(--k-grain), var(--c, var(--k-white)); background-blend-mode: multiply, normal; box-shadow: var(--k-sheen), var(--k-lift); }
 
 .ux4g-kids-screen {
   box-sizing: border-box;
   max-width: 480px; margin-inline: auto;
   min-height: 100dvh;
-  padding: 16px 16px calc(96px + env(safe-area-inset-bottom));
-  font-family: var(--k-font); font-size: 1.125rem; line-height: 1.5; color: var(--k-ink);
-  background-color: var(--k-page);
+  padding: 20px 18px calc(104px + env(safe-area-inset-bottom));
+  font-family: var(--k-font); font-size: 1.125rem; font-weight: 500; line-height: 1.5; color: var(--k-ink);
+  background: var(--k-slab); background-blend-mode: normal, normal, multiply, normal;
 }
 .ux4g-kids-screen *, .ux4g-kids-screen *::before, .ux4g-kids-screen *::after { box-sizing: border-box; }
 .ux4g-kids-screen h1, .ux4g-kids-screen h2, .ux4g-kids-screen h3 { font-family: var(--ux4g-ff-display, var(--k-font)); line-height: 1.2; margin: 0; }
-.ux4g-kids-screen h1 { font-size: 2rem; font-weight: 600; }
-.ux4g-kids-screen h2 { font-size: 1.5rem; font-weight: 600; }
-.ux4g-kids-screen h3 { font-size: 1.25rem; font-weight: 600; }
+.ux4g-kids-screen h1 { font-size: 2.25rem; font-weight: 700; }
+.ux4g-kids-screen h2 { font-size: 1.625rem; font-weight: 700; }
+.ux4g-kids-screen h3 { font-size: 1.3rem; font-weight: 700; }
 .ux4g-kids-screen p { margin: 0; }
 
 .ux4g-kids-stack { display: flex; flex-direction: column; gap: var(--k-gap); }
@@ -54,9 +56,8 @@
 
 /* Focus: loud, never removed */
 [class*="ux4g-kids-"]:focus-visible {
-  outline: 3px solid var(--k-primary-deep);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 6px var(--k-sun);
+  outline: 4px dashed var(--clay-black, #2a2420);
+  outline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {

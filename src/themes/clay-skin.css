@@ -1,48 +1,114 @@
-/* UX4G Clay skin: gives stock UX4G components the plasticine finish when <html data-theme="clay">.
-   Optional. theme-clay.css alone already recolours, re-fonts and re-rounds everything.
-   This file is unlayered on purpose so it wins over UX4G's cascade layers without !important.
-   It only touches look (shadow, texture, border weight), never layout or behaviour. */
-[data-theme="clay"] body { background-color: var(--ux4g-color-neutral-50); color: var(--ux4g-color-neutral-900); }
+/* UX4G Clay skin: sculpts stock UX4G components into plasticine when <html data-theme="clay">.
+   Same look as taurian009/clay-design-system: solid modelling-clay colour, thumbprint grain, rolled-rope
+   edges, squashy shapes, chunky Fredoka type. Optional: theme-clay.css alone recolours, re-fonts and re-rounds.
+   Unlayered on purpose so it wins over UX4G's cascade layers without !important.
+   Touches look only (colour, shadow, texture, shape), never layout or behaviour. */
 
-[data-theme="clay"] :is(.ux4g-btn, .ux4g-btn-primary, .ux4g-btn-danger, .ux4g-btn-tonal-primary, .ux4g-btn-outline-primary, .ux4g-btn-outline-neutral, .ux4g-btn-outline-danger) {
-  border-width: 3px; font-weight: 600; min-height: 48px;
-  background-image: var(--clay-grain); background-blend-mode: multiply;
-  box-shadow: var(--clay-sheen), var(--clay-lift-sm);
+/* Shared sculpted surface: grain multiplied over a solid clay colour, with sheen and a hard lamp shadow */
+[data-theme="clay"] body {
+  margin: 0; min-height: 100vh; color: var(--clay-ink); font-weight: 500;
+  background: var(--clay-slab); background-blend-mode: normal, normal, multiply, normal;
 }
-[data-theme="clay"] :is(.ux4g-btn-primary, .ux4g-btn-danger) { border-color: color-mix(in srgb, currentColor 0%, var(--ux4g-color-primary-800)); }
-[data-theme="clay"] .ux4g-btn-danger { border-color: var(--ux4g-color-red-800); }
-[data-theme="clay"] :is(.ux4g-btn-outline-primary, .ux4g-btn-outline-neutral, .ux4g-btn-outline-danger) { background-image: none; box-shadow: var(--clay-lift-sm); }
-[data-theme="clay"] :is(.ux4g-btn, .ux4g-btn-primary, .ux4g-btn-danger, .ux4g-btn-tonal-primary, .ux4g-btn-outline-primary):active { transform: translate(2px, 3px); box-shadow: var(--clay-dent); }
+[data-theme="clay"] :is(h1, h2, h3, h4) { font-family: var(--ux4g-ff-display); font-weight: 700; letter-spacing: .01em; line-height: 1.1; }
 
-[data-theme="clay"] :is(.ux4g-card, .ux4g-modal-box) {
-  border: 3px solid var(--ux4g-color-neutral-300); border-radius: var(--clay-radius-lump);
-  background-image: var(--clay-grain); background-blend-mode: soft-light;
+/* Buttons: squashed balls. Primary blue, danger red, tonal yellow, outline = white clay. */
+[data-theme="clay"] :is(.ux4g-btn-primary, .ux4g-btn-danger, .ux4g-btn-tonal-primary, .ux4g-btn-outline-primary, .ux4g-btn-outline-neutral, .ux4g-btn-outline-danger),
+[data-theme="clay"] :is(.ux4g-btn-primary, .ux4g-btn-danger, .ux4g-btn-tonal-primary, .ux4g-btn-outline-primary, .ux4g-btn-outline-neutral, .ux4g-btn-outline-danger):is(:hover, :focus, :active) {
+  --c: var(--clay-blue); --cd: var(--clay-blue-deep);
+  background: var(--clay-grain), var(--c); background-blend-mode: multiply, normal;
+  border: 0; border-radius: var(--clay-radius-pill); min-height: 52px; padding-inline: 28px;
+  color: var(--clay-white); font-size: 1.1rem; font-weight: 700; letter-spacing: .02em; text-shadow: 1px 2px 0 rgba(10, 20, 50, .5);
+  box-shadow: var(--clay-sheen), var(--clay-lift);
+  transition: transform .12s cubic-bezier(.3, 1.6, .5, 1), box-shadow .12s;
+}
+[data-theme="clay"] .ux4g-btn-danger { --c: var(--clay-red); --cd: var(--clay-red-deep); text-shadow: 1px 2px 0 rgba(50, 10, 0, .5); }
+[data-theme="clay"] .ux4g-btn-tonal-primary { --c: var(--clay-yellow); color: var(--clay-ink); text-shadow: 1px 1px 0 rgba(255, 255, 255, .4); }
+[data-theme="clay"] :is(.ux4g-btn-outline-primary, .ux4g-btn-outline-neutral, .ux4g-btn-outline-danger) { --c: var(--clay-white); color: var(--clay-ink); text-shadow: none; }
+[data-theme="clay"] .ux4g-btn-outline-primary { color: var(--clay-blue-deep); }
+[data-theme="clay"] .ux4g-btn-outline-danger { color: var(--clay-red-deep); }
+[data-theme="clay"] :is(.ux4g-btn-primary, .ux4g-btn-danger, .ux4g-btn-tonal-primary, .ux4g-btn-outline-primary, .ux4g-btn-outline-neutral, .ux4g-btn-outline-danger):hover { transform: translateY(-2px) rotate(-1deg) scale(1.03); }
+[data-theme="clay"] :is(.ux4g-btn-primary, .ux4g-btn-danger, .ux4g-btn-tonal-primary, .ux4g-btn-outline-primary, .ux4g-btn-outline-neutral, .ux4g-btn-outline-danger):active {
+  transform: translateY(3px) scale(1.04, .94); box-shadow: var(--clay-dent), 1px 2px 0 rgba(60, 30, 10, .35);
+}
+[data-theme="clay"] :is(.ux4g-btn-primary, .ux4g-btn-danger, .ux4g-btn-tonal-primary, .ux4g-btn-outline-primary, .ux4g-btn-outline-neutral, .ux4g-btn-outline-danger):disabled { filter: saturate(.4) brightness(.9); cursor: not-allowed; }
+
+/* Card: a yellow lump with a rolled rope edge. Header and body sit on the clay, not on their own panels. */
+[data-theme="clay"] :is(.ux4g-card, .ux4g-card-solid) {
+  --c: var(--clay-yellow); --cd: var(--clay-yellow-deep);
+  background: var(--clay-grain), var(--c); background-blend-mode: multiply, normal;
+  border: 0; border-radius: var(--clay-radius-lump); color: var(--clay-ink); padding: 22px 22px;
+  outline: var(--clay-rope) solid var(--clay-orange-deep); outline-offset: -14px;
   box-shadow: var(--clay-sheen), var(--clay-lift);
 }
-[data-theme="clay"] :is(.ux4g-input, .ux4g-textarea) {
-  border: 3px solid var(--ux4g-color-neutral-400); border-radius: 16px 18px 16px 19px / 18px 16px 19px 16px;
-  box-shadow: var(--clay-dent); background-color: var(--ux4g-color-neutral-0); min-height: 52px;
+[data-theme="clay"] .ux4g-card :is(.ux4g-card-header, .ux4g-card-body, .ux4g-card-footer) { background: transparent; color: var(--clay-ink); border: 0; }
+[data-theme="clay"] .ux4g-card .ux4g-card-header { font-family: var(--ux4g-ff-display); font-size: 1.5rem; font-weight: 700; text-shadow: 1px 2px 0 rgba(255, 255, 255, .35); }
+[data-theme="clay"] .ux4g-card .ux4g-card-body { font-size: 1.05rem; font-weight: 500; }
+[data-theme="clay"] .ux4g-modal-box {
+  --c: var(--clay-white);
+  background: var(--clay-grain), var(--c); background-blend-mode: multiply, normal; color: var(--clay-ink);
+  border: 0; border-radius: var(--clay-radius-lump); outline: var(--clay-rope) solid var(--clay-red); outline-offset: -14px;
+  box-shadow: var(--clay-sheen), var(--clay-lift);
 }
-[data-theme="clay"] :is(.ux4g-input, .ux4g-textarea):focus-within { border-color: var(--ux4g-color-primary-700); }
-[data-theme="clay"] .ux4g-input-error :is(.ux4g-input, .ux4g-textarea) { border-color: var(--ux4g-color-red-600); }
-[data-theme="clay"] .ux4g-input-input { font-size: 1rem; }
-[data-theme="clay"] .ux4g-input-container > label { font-weight: 600; }
-[data-theme="clay"] :is(.ux4g-alert, .ux4g-context-alert) { border-width: 3px; border-radius: var(--clay-radius-small); box-shadow: var(--clay-lift-sm); }
-[data-theme="clay"] .ux4g-switch-track { box-shadow: var(--clay-dent); }
-[data-theme="clay"] .ux4g-switch-thumb { box-shadow: var(--clay-lift-sm); }
-[data-theme="clay"] :is(.ux4g-progress-bar-track) { box-shadow: var(--clay-dent); }
-[data-theme="clay"] :is(.ux4g-progress-bar-fill) { background-image: var(--clay-grain); background-blend-mode: multiply; box-shadow: var(--clay-sheen); }
-[data-theme="clay"] :focus-visible { outline: 3px solid var(--ux4g-color-primary-800); outline-offset: 3px; box-shadow: 0 0 0 6px var(--ux4g-color-tertiary-300); }
+
+/* Inputs: a carved-in groove in white clay */
+[data-theme="clay"] :is(.ux4g-input, .ux4g-textarea) {
+  background: var(--clay-grain), var(--clay-white); background-blend-mode: multiply, normal;
+  border: 0; border-radius: var(--clay-radius-small); min-height: 52px; padding-inline: 8px;
+  outline: 3px solid var(--clay-orange-deep); outline-offset: -3px; box-shadow: var(--clay-dent);
+}
+[data-theme="clay"] :is(.ux4g-input, .ux4g-textarea):focus-within { outline: 4px solid var(--clay-orange-deep); box-shadow: var(--clay-dent), 0 0 0 4px rgba(255, 220, 80, .7); }
+[data-theme="clay"] :is(.ux4g-input-input, .ux4g-textarea-input) { background: transparent; color: var(--clay-ink); font-size: 1.1rem; font-weight: 600; }
+[data-theme="clay"] .ux4g-input-input::placeholder { color: var(--ux4g-color-neutral-700); opacity: 1; }
+[data-theme="clay"] .ux4g-input-error :is(.ux4g-input, .ux4g-textarea) { outline-color: var(--clay-red); outline-width: 4px; }
+[data-theme="clay"] .ux4g-input-container > label { font-weight: 700; letter-spacing: .02em; color: var(--clay-ink); }
+[data-theme="clay"] .ux4g-input-helper { font-weight: 700; color: var(--clay-ink); }
+[data-theme="clay"] .ux4g-input-error .ux4g-input-helper { color: var(--clay-red-deep); background: var(--clay-white); display: inline-block; padding: 1px 10px; border-radius: 999px; }
+
+/* Alerts: solid clay slabs with a rolled edge. White on blue, red and green; ink on yellow.
+   (Fixes the stock info/warning/success/error text contrast, see docs/UPSTREAM-FINDINGS.md.) */
+[data-theme="clay"] :is(.ux4g-alert, .ux4g-context-alert) {
+  --c: var(--clay-blue); --cd: var(--clay-blue-deep);
+  background: var(--clay-grain), var(--c); background-blend-mode: multiply, normal;
+  color: var(--clay-white); font-weight: 600; text-shadow: 1px 1px 0 rgba(0, 0, 0, .35);
+  border: 0; border-left: 12px solid var(--cd); border-radius: var(--clay-radius-small);
+  box-shadow: var(--clay-sheen), var(--clay-lift-sm);
+}
+[data-theme="clay"] .ux4g-alert :is(span, p, div, a, strong) { color: inherit; }
+[data-theme="clay"] .ux4g-alert-success { --c: var(--clay-green); --cd: var(--clay-green-deep); }
+[data-theme="clay"] .ux4g-alert-error   { --c: var(--clay-red);   --cd: var(--clay-red-deep); }
+[data-theme="clay"] .ux4g-alert-warning { --c: var(--clay-yellow); --cd: var(--clay-orange-deep); color: var(--clay-ink); text-shadow: none; }
+
+/* Switch: a groove with a clay ball */
+[data-theme="clay"] .ux4g-switch-track { background: var(--clay-grain), var(--clay-sand-deep); background-blend-mode: multiply, normal; border: 0; box-shadow: var(--clay-dent); }
+[data-theme="clay"] .ux4g-switch-input:checked ~ .ux4g-switch-control .ux4g-switch-track { background: var(--clay-grain), var(--clay-green); background-blend-mode: multiply, normal; }
+[data-theme="clay"] .ux4g-switch-thumb { background: var(--clay-grain), var(--clay-white); background-blend-mode: multiply, normal; border: 0; box-shadow: var(--clay-sheen), var(--clay-lift-sm); }
+
+/* Checkbox and radio: a dented square, a rolled red tick */
+[data-theme="clay"] .ux4g-checkbox-control .ux4g-checkmark {
+  background: var(--clay-grain), var(--clay-white); background-blend-mode: multiply, normal;
+  border: 0; border-radius: 9px 12px 10px 13px; box-shadow: var(--clay-dent);
+}
+[data-theme="clay"] .ux4g-checkbox-input:checked ~ .ux4g-checkbox-control .ux4g-checkmark { background: var(--clay-grain), var(--clay-red); background-blend-mode: multiply, normal; box-shadow: var(--clay-sheen), var(--clay-lift-sm); color: var(--clay-white); }
+[data-theme="clay"] .ux4g-checkbox-label, [data-theme="clay"] .ux4g-checkbox-content, [data-theme="clay"] .ux4g-switch-content { font-weight: 600; color: var(--clay-ink); }
+
+/* Tabs: loose lumps in a row, the active one raised and red */
+[data-theme="clay"] .ux4g-tab-list { border: 0; gap: 12px; padding: 6px 4px 10px; flex-wrap: wrap; align-items: center; }
+[data-theme="clay"] .ux4g-tab-item {
+  bottom: 0; height: 44px; padding: 0 22px; border: 0; border-radius: var(--clay-radius-wobble); font-weight: 700; letter-spacing: .02em;
+  color: var(--clay-ink); background: var(--clay-grain), var(--clay-white); background-blend-mode: multiply, normal; box-shadow: var(--clay-dent); filter: brightness(.94);
+}
+[data-theme="clay"] .ux4g-tab-item:is(.active, .is-active) {
+  color: var(--clay-white); background: var(--clay-grain), var(--clay-red); background-blend-mode: multiply, normal; filter: none;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, .35); box-shadow: var(--clay-sheen), var(--clay-lift-sm); transform: translateY(-3px) rotate(-1.5deg);
+}
+[data-theme="clay"] .ux4g-tab-item:hover:not(.active):not(.is-active) { background: var(--clay-grain), var(--clay-white); background-blend-mode: multiply, normal; color: var(--clay-ink); filter: none; }
+
+/* Progress: a rope of clay filling a groove */
+[data-theme="clay"] .ux4g-progress-bar-track { background: var(--clay-grain), var(--clay-sand-deep); background-blend-mode: multiply, normal; box-shadow: var(--clay-dent); border-radius: 24px; }
+[data-theme="clay"] .ux4g-progress-bar-fill { background: var(--clay-grain), var(--clay-yellow); background-blend-mode: multiply, normal; box-shadow: var(--clay-sheen); border-radius: 20px; }
+
+[data-theme="clay"] :focus-visible { outline: 4px dashed var(--clay-black); outline-offset: 4px; box-shadow: none; }
 
 @media (prefers-reduced-motion: reduce) {
   [data-theme="clay"] * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
-
-/* Contrast fixes for stock UX4G 3.4.0 (see docs/UPSTREAM-FINDINGS.md).
-   Alert text uses the status -800 text tokens that UX4G already ships, instead of the -600 shades. */
-[data-theme="clay"] .ux4g-alert-info    { --ux4g-alert-text: var(--ux4g-text-status-info); }
-[data-theme="clay"] .ux4g-alert-success { --ux4g-alert-text: var(--ux4g-text-status-success); }
-[data-theme="clay"] .ux4g-alert-warning { --ux4g-alert-text: var(--ux4g-text-status-warning); }
-[data-theme="clay"] .ux4g-alert-error   { --ux4g-alert-text: var(--ux4g-text-status-error); }
-[data-theme="clay"] .ux4g-btn-danger { background-color: var(--ux4g-color-red-700); }
-[data-theme="clay"] .ux4g-btn-danger:hover { background-color: var(--ux4g-color-red-800); }

@@ -1,53 +1,56 @@
-/* Googly-eye avatar, stars, progress ring */
+/* Googly-eye avatar, stars, progress ring, bar */
 .ux4g-kids-avatar {
-  --size: 72px; position: relative; display: inline-block; width: var(--size); height: var(--size); flex: none;
-  background-color: var(--k-orange); background-image: var(--k-grain); background-blend-mode: soft-light;
-  border: var(--k-rope) solid var(--ux4g-color-secondary-800, #6f2a08); border-radius: 46% 54% 50% 50% / 55% 48% 52% 45%;
-  box-shadow: var(--k-sheen), var(--k-lift-s);
+  --size: 72px; --c: var(--k-orange); position: relative; display: inline-block; width: var(--size); height: var(--size); flex: none;
+  background: var(--k-grain), var(--c); background-blend-mode: multiply, normal;
+  border: 0; border-radius: var(--k-blob); box-shadow: var(--k-sheen), var(--k-lift-s);
 }
-.ux4g-kids-avatar--blue { background-color: var(--k-primary); border-color: var(--k-primary-deep); }
-.ux4g-kids-avatar--sun { background-color: var(--k-sun); border-color: var(--ux4g-color-tertiary-600, #7d6500); }
-.ux4g-kids-avatar--green { background-color: var(--k-green); border-color: var(--ux4g-color-green-900, #1b4d1f); }
+.ux4g-kids-avatar--blue { --c: var(--k-primary); }
+.ux4g-kids-avatar--sun { --c: var(--k-sun); }
+.ux4g-kids-avatar--green { --c: var(--k-green); }
+.ux4g-kids-avatar--red { --c: var(--k-red); }
 .ux4g-kids-avatar--lg { --size: 112px; }
 .ux4g-kids-eye {
-  position: absolute; top: 22%; width: 30%; aspect-ratio: 1; background: #fff; border-radius: 50%;
-  border: 2px solid #2a2420; box-shadow: inset 0 -2px 3px rgba(0,0,0,.2);
+  position: absolute; top: 22%; width: 30%; height: 32%; border-radius: 48% 52% 50% 50% / 55% 55% 45% 45%;
+  background:
+    radial-gradient(circle at 52% 55%, var(--k-white) 0 12%, transparent 13%),
+    radial-gradient(ellipse at 50% 55%, var(--clay-black, #2a2420) 0 38%, transparent 40%),
+    var(--k-white);
+  box-shadow: 1px 2px 3px rgba(60, 20, 0, .5);
 }
-.ux4g-kids-eye:nth-child(1) { left: 16%; }
-.ux4g-kids-eye:nth-child(2) { right: 16%; }
-.ux4g-kids-eye::after {
-  content: ""; position: absolute; width: 46%; aspect-ratio: 1; background: #2a2420; border-radius: 50%;
-  left: calc(27% + var(--px, 0px)); top: calc(34% + var(--py, 0px)); transition: left .15s, top .15s;
-}
-.ux4g-kids-avatar::after { /* smile */
-  content: ""; position: absolute; left: 28%; right: 28%; bottom: 20%; height: 18%;
-  border: 3px solid #2a2420; border-top: 0; border-radius: 0 0 60px 60px;
+.ux4g-kids-eye:nth-child(1) { left: 14%; }
+.ux4g-kids-eye:nth-child(2) { right: 14%; }
+.ux4g-kids-eye::after { content: none; }
+.ux4g-kids-avatar::after { /* smile, a rolled rope of dark clay */
+  content: ""; position: absolute; left: 30%; right: 30%; bottom: 18%; height: 16%;
+  border: 4px solid rgba(42, 36, 32, .85); border-top: 0; border-radius: 0 0 60px 60px;
 }
 
 .ux4g-kids-stars { display: inline-flex; gap: 4px; }
 .ux4g-kids-star {
-  width: 36px; height: 36px; background: var(--ux4g-color-neutral-300, #cbbca0);
+  width: 36px; height: 36px; background: var(--k-grain), var(--k-sand-deep); background-blend-mode: multiply, normal;
   clip-path: polygon(50% 2%, 63% 34%, 98% 38%, 71% 60%, 80% 95%, 50% 76%, 20% 95%, 29% 60%, 2% 38%, 37% 34%);
 }
-.ux4g-kids-star[data-on] { background: var(--k-sun); filter: drop-shadow(0 2px 0 rgba(60,30,10,.4)); }
+.ux4g-kids-star[data-on] { background: var(--k-grain), var(--k-sun); background-blend-mode: multiply, normal; }
+.ux4g-kids-stars:has(.ux4g-kids-star[data-on]) .ux4g-kids-star[data-on] { filter: drop-shadow(0 2px 0 rgba(60, 30, 10, .5)); }
 .ux4g-kids-stars--lg .ux4g-kids-star { width: 52px; height: 52px; }
 .ux4g-kids-star[data-pop] { animation: ux4g-kids-pop .5s ease; }
 @keyframes ux4g-kids-pop { 0% { transform: scale(.4) rotate(-20deg); } 60% { transform: scale(1.3) rotate(8deg); } 100% { transform: none; } }
 
 /* Ring: <div class="ux4g-kids-ring" style="--value:60" role="progressbar" aria-valuenow="60" ...> */
 .ux4g-kids-ring {
-  --value: 0; --ring: var(--k-primary); position: relative; display: grid; place-items: center; width: min(120px, 100%); aspect-ratio: 1; border-radius: 50%;
-  background: conic-gradient(var(--ring) calc(var(--value) * 1%), var(--ux4g-color-neutral-200, #e4dac4) 0);
-  box-shadow: var(--k-lift-s);
+  --value: 0; --ring: var(--k-sun); position: relative; display: grid; place-items: center; width: min(120px, 100%); aspect-ratio: 1; border-radius: 50%;
+  background: var(--k-grain), conic-gradient(var(--ring) calc(var(--value) * 1%), var(--k-sand-deep) 0); background-blend-mode: multiply, normal;
+  box-shadow: var(--k-sheen), var(--k-lift-s);
 }
-.ux4g-kids-ring::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: var(--k-surface); box-shadow: var(--k-dent); }
-.ux4g-kids-ring > * { position: relative; text-align: center; font-weight: 600; line-height: 1.1; }
-.ux4g-kids-ring--sun { --ring: var(--ux4g-color-tertiary-400, #ddbb06); }
-.ux4g-kids-ring--orange { --ring: var(--ux4g-color-secondary-500, #e2641c); }
+.ux4g-kids-ring::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: var(--k-grain), var(--k-white); background-blend-mode: multiply, normal; box-shadow: var(--k-dent); }
+.ux4g-kids-ring > * { position: relative; text-align: center; font-weight: 700; line-height: 1.1; }
+.ux4g-kids-ring--sun { --ring: var(--k-sun); }
+.ux4g-kids-ring--orange { --ring: var(--k-orange); }
+.ux4g-kids-ring--green { --ring: var(--k-green); }
 
-/* Linear progress (steps to next badge) */
-.ux4g-kids-bar { height: 28px; padding: 3px; background: var(--ux4g-color-neutral-200, #e4dac4); border-radius: 999px; box-shadow: var(--k-dent); }
-.ux4g-kids-bar > span { display: block; height: 100%; min-width: 22px; width: calc(var(--value, 0) * 1%); background: var(--k-green); background-image: var(--k-grain); background-blend-mode: soft-light; border-radius: 999px; box-shadow: var(--k-sheen); transition: width .5s ease; }
+/* Linear progress: a rope of clay filling a groove */
+.ux4g-kids-bar { height: 30px; padding: 4px; background: var(--k-grain), var(--k-sand-deep); background-blend-mode: multiply, normal; border-radius: 24px; box-shadow: var(--k-dent); }
+.ux4g-kids-bar > span { display: block; height: 100%; min-width: 22px; width: calc(var(--value, 0) * 1%); background: var(--k-grain), var(--k-sun); background-blend-mode: multiply, normal; border-radius: 20px; box-shadow: var(--k-sheen); transition: width .5s ease; }
 
 .ux4g-kids-stars--sm .ux4g-kids-star { width: 26px; height: 26px; }
 .ux4g-kids-stars--sm { gap: 2px; }

@@ -21,7 +21,7 @@
   --ux4g-ff: var(--ux4g-font-family-base);
   --ux4g-ff-display: var(--ux4g-font-family-display);
 
-  --ux4g-btn-radius: 18px 22px 19px 23px / 22px 18px 23px 19px;   /* hand-rolled, never a perfect pill */
+  --ux4g-btn-radius: 40px 46px 42px 48px / 46px 40px 48px 42px;   /* squashed ball, never a perfect pill */
 
   /* Primary palette: modelling-clay blue */
   --ux4g-color-primary-50:  #EEF6FD;
@@ -76,13 +76,28 @@
   --ux4g-color-neutral-900: #2A2420;
   --ux4g-color-neutral-950: #17120F;
 
-  /* Clay-only tokens (used by clay-skin.css and the kids pack) */
-  --clay-rope: 4px;
-  --clay-lift: 3px 5px 0 rgba(60, 30, 10, .30), 6px 12px 16px rgba(60, 30, 10, .22);
-  --clay-lift-sm: 2px 3px 0 rgba(60, 30, 10, .30), 3px 6px 8px rgba(60, 30, 10, .20);
-  --clay-dent: inset 3px 4px 6px rgba(40, 15, 0, .40), inset -2px -2px 4px rgba(255, 240, 200, .30);
-  --clay-sheen: inset 3px 3px 5px rgba(255, 245, 200, .45), inset -4px -5px 8px rgba(70, 20, 0, .25);
-  --clay-radius-lump: 24px 30px 26px 32px / 30px 24px 32px 26px;
+  /* Clay-only tokens. Same values as taurian009/clay-design-system (tokens.css), so the two look identical. */
+  --clay-yellow: #f2d21b;  --clay-yellow-deep: #c9a600;
+  --clay-orange: #f8a455;  --clay-orange-deep: #a8420c;   /* orange and sand are lifted a little from the clay-design-system values so ink text passes 4.5:1 on grainy fills */
+  --clay-red: #d0292b;     --clay-red-deep: #8f1e24;
+  --clay-green: #3a7932;   --clay-green-deep: #25571f;
+  --clay-blue: #2a70aa;    --clay-blue-deep: #194a78;
+  --clay-white: #f4efe2;   --clay-white-deep: #bfb59c;
+  --clay-sand: #d9b184;    --clay-sand-deep: #9e7248;
+  --clay-black: #2a2420;   --clay-ink: #2a2420;
+
+  --clay-rope: 6px;
+  --clay-lift: 3px 5px 0 rgba(60, 30, 10, .35), 6px 12px 16px rgba(60, 30, 10, .35);
+  --clay-lift-sm: 2px 3px 0 rgba(60, 30, 10, .35), 3px 6px 8px rgba(60, 30, 10, .3);
+  --clay-dent: inset 3px 4px 6px rgba(40, 15, 0, .45), inset -2px -2px 4px rgba(255, 240, 200, .3);
+  --clay-sheen: inset 3px 3px 5px rgba(255, 245, 200, .45), inset -4px -5px 8px rgba(70, 20, 0, .3);
+  --clay-radius-blob: 46% 54% 50% 50% / 55% 48% 52% 45%;
+  --clay-radius-lump: 28px 34px 30px 36px / 34px 28px 36px 30px;
+  --clay-radius-pill: 40px 46px 42px 48px / 46px 40px 48px 42px;
   --clay-radius-small: 12px 16px 13px 17px / 16px 12px 17px 13px;
+  --clay-radius-wobble: 999px 960px 980px 999px / 990px 999px 960px 980px;
   --clay-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='f' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.035 0.05' numOctaves='4' seed='7' result='n'/><feDiffuseLighting in='n' surfaceScale='3.2' lighting-color='%23ffffff' diffuseConstant='1.1'><feDistantLight azimuth='225' elevation='55'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  --clay-grain-fine: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='f' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.4' numOctaves='2' seed='3' result='n'/><feDiffuseLighting in='n' surfaceScale='1.2' lighting-color='%23ffffff'><feDistantLight azimuth='225' elevation='60'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  /* The slab everything sits on: sandy clay under a warm lamp */
+  --clay-slab: radial-gradient(ellipse at 30% 20%, rgba(255, 220, 140, .55), transparent 60%), radial-gradient(ellipse at 90% 100%, rgba(60, 20, 0, .3), transparent 55%), var(--clay-grain), var(--clay-sand);
 }
