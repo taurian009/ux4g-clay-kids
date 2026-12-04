@@ -1,0 +1,16 @@
+{
+  "name": "ux4g-clay-kids",
+  "version": "0.1.0",
+  "description": "A UX4G theme (clay) and a child-safe component pack for services used by children and their parents.",
+  "style": "dist/ux4g-clay-kids.css",
+  "main": "dist/ux4g-kids.js",
+  "files": ["dist", "src", "docs"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test:contrast": "python3 scripts/check-contrast.py",
+    "test": "python3 test/e2e.py"
+  },
+  "peerDependencies": { "ux4g-web-components": "^3.4.0" },
+  "keywords": ["ux4g", "design-system", "india", "children", "dpdp", "accessibility", "css"],
+  "license": "MIT"
+}

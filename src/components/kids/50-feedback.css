@@ -1,0 +1,32 @@
+/* Toast, tooltip, empty state, loader */
+.ux4g-kids-toasts { position: fixed; z-index: 80; left: 0; right: 0; bottom: calc(92px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none; padding: 0 16px; }
+.ux4g-kids-toast {
+  pointer-events: auto; display: flex; align-items: center; gap: 12px; max-width: 440px; width: 100%; min-height: 56px; padding: 10px 16px;
+  font: 600 1.0625rem/1.3 var(--k-font); color: var(--k-ink); background: var(--k-surface);
+  border: var(--k-rope) solid var(--k-green); border-radius: 22px; box-shadow: var(--k-lift);
+  animation: ux4g-kids-rise .3s ease;
+}
+.ux4g-kids-toast--info { border-color: var(--k-primary); }
+.ux4g-kids-toast--oops { border-color: var(--k-orange); }
+.ux4g-kids-toast__icon { font-size: 28px; }
+.ux4g-kids-toast button { margin-left: auto; min-width: 48px; min-height: 48px; font: inherit; color: var(--k-primary-deep); background: none; border: 0; cursor: pointer; }
+@keyframes ux4g-kids-rise { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+
+.ux4g-kids-tip { position: relative; display: inline-flex; }
+.ux4g-kids-tip__bubble {
+  position: absolute; z-index: 20; bottom: calc(100% + 12px); left: 50%; width: max-content; max-width: 240px; padding: 10px 14px;
+  font: 500 1rem/1.35 var(--k-font); color: var(--k-ink); background: var(--k-sun-soft);
+  border: 3px solid var(--ux4g-color-tertiary-600, #7d6500); border-radius: 16px; box-shadow: var(--k-lift-s);
+  transform: translateX(-50%); opacity: 0; visibility: hidden; transition: opacity .15s;
+}
+.ux4g-kids-tip__bubble::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -9px; border: 9px solid transparent; border-top-color: var(--ux4g-color-tertiary-600, #7d6500); }
+.ux4g-kids-tip:hover .ux4g-kids-tip__bubble, .ux4g-kids-tip:focus-within .ux4g-kids-tip__bubble, .ux4g-kids-tip[data-open] .ux4g-kids-tip__bubble { opacity: 1; visibility: visible; }
+
+.ux4g-kids-empty { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 28px 16px; text-align: center; }
+.ux4g-kids-empty p { max-width: 28ch; }
+
+.ux4g-kids-loader { display: inline-flex; gap: 6px; }
+.ux4g-kids-loader > span { width: 28px; height: 28px; background: #fff; border: 3px solid var(--k-ink); border-radius: 50%; position: relative; animation: ux4g-kids-blink 1.6s infinite; }
+.ux4g-kids-loader > span::after { content: ""; position: absolute; width: 12px; height: 12px; background: var(--k-ink); border-radius: 50%; left: 5px; top: 7px; }
+.ux4g-kids-loader > span:nth-child(2) { animation-delay: .1s; }
+@keyframes ux4g-kids-blink { 0%, 88%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.1); } }

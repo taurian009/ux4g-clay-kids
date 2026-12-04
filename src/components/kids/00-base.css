@@ -1,0 +1,71 @@
+/* UX4G Kids: base layer. Child-safe defaults shared by every ux4g-kids-* component.
+   Works in any UX4G theme; looks best in data-theme="clay".
+   Rules baked in:
+   - touch targets 56px or larger (WCAG 2.2 AA asks for 24px, 2.5.5 AAA for 44px; small hands need more)
+   - 18px minimum body text, 1.5 line height
+   - motion is decoration only and switches off under prefers-reduced-motion
+   - focus ring is always visible, 3px, 3:1 against its surface */
+:root {
+  --k-target: 56px;
+  --k-gap: 12px;
+  --k-ink: var(--ux4g-color-neutral-900, #2a2420);
+  --k-surface: var(--ux4g-color-neutral-0, #fff);
+  --k-page: var(--ux4g-color-neutral-50, #f8f3e6);
+  --k-primary: var(--ux4g-color-primary-600, #1f66a3);
+  --k-primary-deep: var(--ux4g-color-primary-800, #153c60);
+  --k-primary-soft: var(--ux4g-color-primary-100, #dcebf8);
+  --k-orange: var(--ux4g-color-secondary-600, #b84e10);
+  --k-orange-soft: var(--ux4g-color-secondary-100, #ffe3cc);
+  --k-sun: var(--ux4g-color-tertiary-300, #f2d21b);
+  --k-sun-soft: var(--ux4g-color-tertiary-100, #fcf3b8);
+  --k-green: var(--ux4g-color-green-600, #2e7d32);
+  --k-green-soft: var(--ux4g-color-green-100, #dcefdc);
+  --k-red: var(--ux4g-color-red-600, #c62828);
+  --k-radius: var(--clay-radius-lump, 24px);
+  --k-radius-s: var(--clay-radius-small, 12px);
+  --k-lift: var(--clay-lift, 0 4px 0 rgba(0,0,0,.18), 0 8px 16px rgba(0,0,0,.12));
+  --k-lift-s: var(--clay-lift-sm, 0 2px 0 rgba(0,0,0,.18), 0 4px 8px rgba(0,0,0,.12));
+  --k-dent: var(--clay-dent, inset 0 3px 6px rgba(0,0,0,.3));
+  --k-sheen: var(--clay-sheen, inset 0 2px 3px rgba(255,255,255,.4), inset 0 -3px 5px rgba(0,0,0,.2));
+  --k-grain: var(--clay-grain, none);
+  --k-rope: var(--clay-rope, 3px);
+  --k-font: var(--ux4g-ff, "Noto Sans", system-ui, sans-serif);
+}
+
+.ux4g-kids-screen {
+  box-sizing: border-box;
+  max-width: 480px; margin-inline: auto;
+  min-height: 100dvh;
+  padding: 16px 16px calc(96px + env(safe-area-inset-bottom));
+  font-family: var(--k-font); font-size: 1.125rem; line-height: 1.5; color: var(--k-ink);
+  background-color: var(--k-page);
+}
+.ux4g-kids-screen *, .ux4g-kids-screen *::before, .ux4g-kids-screen *::after { box-sizing: border-box; }
+.ux4g-kids-screen h1, .ux4g-kids-screen h2, .ux4g-kids-screen h3 { font-family: var(--ux4g-ff-display, var(--k-font)); line-height: 1.2; margin: 0; }
+.ux4g-kids-screen h1 { font-size: 2rem; font-weight: 600; }
+.ux4g-kids-screen h2 { font-size: 1.5rem; font-weight: 600; }
+.ux4g-kids-screen h3 { font-size: 1.25rem; font-weight: 600; }
+.ux4g-kids-screen p { margin: 0; }
+
+.ux4g-kids-stack { display: flex; flex-direction: column; gap: var(--k-gap); }
+.ux4g-kids-row { display: flex; align-items: center; gap: var(--k-gap); flex-wrap: wrap; }
+.ux4g-kids-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--k-gap); }
+.ux4g-kids-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Focus: loud, never removed */
+[class*="ux4g-kids-"]:focus-visible {
+  outline: 3px solid var(--k-primary-deep);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--k-sun);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="ux4g-kids-"], [class*="ux4g-kids-"]::before, [class*="ux4g-kids-"]::after {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+  }
+}
+@media (forced-colors: active) {
+  [class*="ux4g-kids-"] { border: 2px solid CanvasText; forced-color-adjust: auto; }
+  [class*="ux4g-kids-"]:focus-visible { outline: 3px solid Highlight; box-shadow: none; }
+}
+.ux4g-kids-grid-2 > * { min-width: 0; }

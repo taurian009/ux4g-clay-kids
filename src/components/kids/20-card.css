@@ -1,0 +1,39 @@
+/* Card + Story tile + Sticker */
+.ux4g-kids-card {
+  position: relative; padding: 16px; color: var(--k-ink);
+  background-color: var(--k-surface); background-image: var(--k-grain); background-blend-mode: soft-light;
+  border: var(--k-rope) solid var(--ux4g-color-neutral-300, #cbbca0); border-radius: var(--k-radius);
+  box-shadow: var(--k-sheen), var(--k-lift);
+}
+.ux4g-kids-card--blue { background-color: var(--k-primary-soft); border-color: var(--k-primary); }
+.ux4g-kids-card--orange { background-color: var(--k-orange-soft); border-color: var(--k-orange); }
+.ux4g-kids-card--sun { background-color: var(--k-sun-soft); border-color: var(--ux4g-color-tertiary-600, #7d6500); }
+
+.ux4g-kids-story { display: grid; grid-template-columns: 88px 1fr; gap: 14px; align-items: center; text-decoration: none; color: inherit; cursor: pointer; }
+a.ux4g-kids-story:active, button.ux4g-kids-story:active { transform: translate(2px, 3px); }
+.ux4g-kids-story__art {
+  display: grid; place-items: center; aspect-ratio: 1; font-size: 44px; line-height: 1;
+  background-color: var(--k-sun); background-image: var(--k-grain); background-blend-mode: soft-light;
+  border: var(--k-rope) solid var(--ux4g-color-tertiary-600, #7d6500); border-radius: var(--clay-radius-small, 14px);
+  box-shadow: var(--k-sheen);
+}
+.ux4g-kids-story__title { font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
+.ux4g-kids-story__meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ux4g-kids-story--locked { opacity: .92; }
+.ux4g-kids-story--locked .ux4g-kids-story__art { filter: grayscale(.8); }
+
+.ux4g-kids-chip {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 2px 12px;
+  font-size: .875rem; font-weight: 600; color: var(--k-ink);
+  background: var(--k-surface); border: 2px solid var(--ux4g-color-neutral-300, #cbbca0); border-radius: 999px;
+}
+.ux4g-kids-chip--age { background: var(--k-green-soft); border-color: var(--k-green); }
+.ux4g-kids-chip--time { background: var(--k-primary-soft); border-color: var(--k-primary); }
+
+.ux4g-kids-sticker {
+  display: inline-grid; place-items: center; width: 84px; height: 84px; font-size: 40px;
+  background-color: var(--k-sun); background-image: var(--k-grain); background-blend-mode: soft-light;
+  border: var(--k-rope) solid var(--ux4g-color-tertiary-600, #7d6500); border-radius: 46% 54% 50% 50% / 55% 48% 52% 45%;
+  box-shadow: var(--k-sheen), var(--k-lift-s); transform: rotate(-5deg);
+}
+.ux4g-kids-sticker[data-locked] { background-color: var(--ux4g-color-neutral-200, #e4dac4); border-style: dashed; border-color: var(--ux4g-color-neutral-400, #9b8a6d); filter: grayscale(1); opacity: .8; }

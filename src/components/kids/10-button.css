@@ -1,0 +1,32 @@
+/* Button: .ux4g-kids-btn + --primary | --secondary | --sun | --ghost, --lg, --block, --icon */
+.ux4g-kids-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--k-target); min-width: var(--k-target); padding: 0 24px;
+  font: 600 1.125rem/1.1 var(--k-font); white-space: nowrap; text-decoration: none; cursor: pointer;
+  color: #fff; background-color: var(--k-primary); background-image: var(--k-grain); background-blend-mode: multiply;
+  border: var(--k-rope) solid var(--k-primary-deep); border-radius: var(--clay-radius-lump, 22px);
+  box-shadow: var(--k-sheen), var(--k-lift-s);
+  transition: transform .12s ease, box-shadow .12s ease;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.ux4g-kids-btn:hover { transform: translateY(-2px); }
+.ux4g-kids-btn:active, .ux4g-kids-btn[aria-pressed="true"] { transform: translate(2px, 3px); box-shadow: var(--k-dent); }
+.ux4g-kids-btn--secondary { background-color: var(--ux4g-color-secondary-700, #8e3609); border-color: var(--ux4g-color-secondary-900, #4a1c05); }
+.ux4g-kids-btn--sun { color: var(--k-ink); background-color: var(--k-sun); border-color: var(--ux4g-color-tertiary-600, #7d6500); }
+.ux4g-kids-btn--ghost { color: var(--k-primary-deep); background-color: var(--k-surface); background-image: none; border-color: var(--k-primary); box-shadow: var(--k-lift-s); }
+.ux4g-kids-btn--lg { min-height: 72px; padding: 0 32px; font-size: 1.375rem; }
+.ux4g-kids-btn--block { display: flex; width: 100%; }
+.ux4g-kids-btn--icon { padding: 0; border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%; }
+.ux4g-kids-btn[disabled], .ux4g-kids-btn[aria-disabled="true"] {
+  cursor: not-allowed; color: var(--ux4g-color-neutral-600, #594b3a); background: var(--ux4g-color-neutral-200, #e4dac4);
+  border-color: var(--ux4g-color-neutral-400, #9b8a6d); border-style: dashed; box-shadow: none; transform: none;
+}
+.ux4g-kids-btn .ux4g-icon-outlined { font-size: 28px; }
+
+/* Hold to confirm: for anything a child could trigger by accident (leave, delete, buy-like actions).
+   Pair with keyboard: Space or Enter held for 1.2s. JS: data-kids-hold, see ux4g-kids.js */
+.ux4g-kids-hold { overflow: hidden; --hold: 0; }
+.ux4g-kids-hold::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: rgba(255, 255, 255, .38); transform-origin: left; transform: scaleX(var(--hold));
+}
