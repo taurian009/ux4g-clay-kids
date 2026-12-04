@@ -1,0 +1,88 @@
+/* UX4G Clay Theme Tokens
+   A third-party theme in the same shape as theme-neel / theme-gul / theme-rekh.
+   Activate with <html data-theme="clay">. Overrides primitives only (palette, font,
+   radius, shadow), so every stock UX4G component picks it up. Status colours
+   (success / error / warning / info) are NOT overridden on purpose: they keep the
+   standard UX4G meaning across Government of India services.
+   Contrast: every -600 or darker primary/secondary step is checked >= 4.5:1 against
+   neutral-0 and neutral-50 (see scripts/check-contrast.py). */
+@font-face {
+  font-family: "Fredoka";
+  src: url("../fonts/Fredoka.ttf") format("truetype");
+  font-weight: 300 700; font-stretch: 75% 125%; font-display: swap;
+}
+
+[data-theme="clay"] {
+  /* Typography and shape.
+     Fredoka has no Indic glyphs, so the stack falls through to UX4G's bundled Noto Sans,
+     which covers Devanagari, Kannada, Tamil, Telugu, Bengali and more. */
+  --ux4g-font-family-base: "Fredoka", "Noto Sans", system-ui, sans-serif;
+  --ux4g-font-family-display: "Fredoka", "Noto Sans Display", "Noto Sans", sans-serif;
+  --ux4g-ff: var(--ux4g-font-family-base);
+  --ux4g-ff-display: var(--ux4g-font-family-display);
+
+  --ux4g-btn-radius: 18px 22px 19px 23px / 22px 18px 23px 19px;   /* hand-rolled, never a perfect pill */
+
+  /* Primary palette: modelling-clay blue */
+  --ux4g-color-primary-50:  #EEF6FD;
+  --ux4g-color-primary-100: #DCEBF8;
+  --ux4g-color-primary-200: #BBD7F0;
+  --ux4g-color-primary-300: #8DBCE4;
+  --ux4g-color-primary-400: #5A9CD3;
+  --ux4g-color-primary-500: #2F7FC1;
+  --ux4g-color-primary-600: #1F66A3;
+  --ux4g-color-primary-700: #1B507F;
+  --ux4g-color-primary-800: #153C60;
+  --ux4g-color-primary-900: #0E2840;
+  --ux4g-color-primary-950: #07141F;
+
+  /* Secondary palette: clay orange */
+  --ux4g-color-secondary-50:  #FFF3EA;
+  --ux4g-color-secondary-100: #FFE3CC;
+  --ux4g-color-secondary-200: #FFC799;
+  --ux4g-color-secondary-300: #F8A263;
+  --ux4g-color-secondary-400: #EC8036;
+  --ux4g-color-secondary-500: #E2641C;
+  --ux4g-color-secondary-600: #B84E10;
+  --ux4g-color-secondary-700: #8E3609;
+  --ux4g-color-secondary-800: #6F2A08;
+  --ux4g-color-secondary-900: #4A1C05;
+  --ux4g-color-secondary-950: #260E02;
+
+  /* Tertiary palette: clay yellow */
+  --ux4g-color-tertiary-50:  #FEFAE3;
+  --ux4g-color-tertiary-100: #FCF3B8;
+  --ux4g-color-tertiary-200: #F8E87A;
+  --ux4g-color-tertiary-300: #F2D21B;
+  --ux4g-color-tertiary-400: #DDBB06;
+  --ux4g-color-tertiary-500: #C9A600;
+  --ux4g-color-tertiary-600: #7D6500;
+  --ux4g-color-tertiary-700: #6A5600;
+  --ux4g-color-tertiary-800: #4E3F00;
+  --ux4g-color-tertiary-900: #332A00;
+  --ux4g-color-tertiary-950: #1C1600;
+
+  /* Warm neutrals: sand and ink instead of cold greys */
+  --ux4g-color-neutral-0:   #FFFCF3;
+  --ux4g-color-neutral-50:  #F8F3E6;
+  --ux4g-color-neutral-100: #F0E9D8;
+  --ux4g-color-neutral-200: #E4DAC4;
+  --ux4g-color-neutral-300: #CBBCA0;
+  --ux4g-color-neutral-400: #9B8A6D;
+  --ux4g-color-neutral-500: #6F5F4A;
+  --ux4g-color-neutral-600: #594B3A;
+  --ux4g-color-neutral-700: #43372B;
+  --ux4g-color-neutral-800: #332A21;
+  --ux4g-color-neutral-900: #2A2420;
+  --ux4g-color-neutral-950: #17120F;
+
+  /* Clay-only tokens (used by clay-skin.css and the kids pack) */
+  --clay-rope: 4px;
+  --clay-lift: 3px 5px 0 rgba(60, 30, 10, .30), 6px 12px 16px rgba(60, 30, 10, .22);
+  --clay-lift-sm: 2px 3px 0 rgba(60, 30, 10, .30), 3px 6px 8px rgba(60, 30, 10, .20);
+  --clay-dent: inset 3px 4px 6px rgba(40, 15, 0, .40), inset -2px -2px 4px rgba(255, 240, 200, .30);
+  --clay-sheen: inset 3px 3px 5px rgba(255, 245, 200, .45), inset -4px -5px 8px rgba(70, 20, 0, .25);
+  --clay-radius-lump: 24px 30px 26px 32px / 30px 24px 32px 26px;
+  --clay-radius-small: 12px 16px 13px 17px / 16px 12px 17px 13px;
+  --clay-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='f' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.035 0.05' numOctaves='4' seed='7' result='n'/><feDiffuseLighting in='n' surfaceScale='3.2' lighting-color='%23ffffff' diffuseConstant='1.1'><feDistantLight azimuth='225' elevation='55'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+}
